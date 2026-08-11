@@ -10,14 +10,16 @@ const interTight = Inter_Tight({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-inter-tight',
-  display: 'swap'
+  display: 'swap',
+  fallback: ['ui-sans-serif', 'system-ui', 'Helvetica Neue', 'Arial', 'sans-serif']
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-jetbrains-mono',
-  display: 'swap'
+  display: 'swap',
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
 })
 
 export const metadata: Metadata = {
