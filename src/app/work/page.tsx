@@ -6,9 +6,9 @@ import JsonLd from '@/components/seo/JsonLd'
 import { breadcrumbJsonLd, canonical } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Our Work & Concept Projects',
+  title: 'Our Work — Client Projects & Concepts',
   description:
-    'Concept projects that show how our digital agency approaches product, structure, and craft — labelled honestly as in-house work rather than client engagements.',
+    'Client websites and internal platforms we have delivered, alongside concept projects built in-house — each one labelled for exactly what it is.',
   alternates: canonical('/work')
 }
 
@@ -17,9 +17,9 @@ export default function WorkPage() {
     <>
       <PageHeader
         eyebrow="Work"
-        meta="Concept Projects"
-        title="Concept Work, Labelled Honestly."
-        description="We are a new agency and we are not going to invent a client list. Everything below is a concept project built in-house to show how we think about product, structure, and craft."
+        meta="Client Projects & Concepts"
+        title="Work, Labelled Honestly."
+        description="Client projects we have designed, built, and shipped, shown next to concept projects built in-house. Each one is labelled for what it is — we are not going to inflate a client list."
       />
       <WorkSection />
       <ContactSection />

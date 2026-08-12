@@ -15,6 +15,11 @@ export type WorkProject = {
   services: string[]
   stack: string[]
   label: string
+  /* Concept projects carry the in-house disclaimer; delivered work does not. */
+  concept: boolean
+  year?: string
+  url?: string
+  overview?: string[]
 }
 
 export type Partner = {

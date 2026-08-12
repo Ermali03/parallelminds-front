@@ -15,7 +15,7 @@ export default function WorkSection() {
         <div className="flex items-start justify-between gap-6">
           <MonoLabel tone="invert">Selected Work</MonoLabel>
           <MonoLabel tone="invert" className="text-right">
-            Concept Projects
+            Client Projects &amp; Concepts
           </MonoLabel>
         </div>
 
@@ -25,8 +25,8 @@ export default function WorkSection() {
           </h2>
           <div className="max-w-[36ch]">
             <p className="text-[0.9375rem] leading-relaxed text-white/55">
-              These are concept projects, built to show how we think about product, structure, and craft — not
-              client engagements.
+              Client projects we have shipped, alongside concept work built in-house — each labelled for what it
+              is, so you always know what you are looking at.
             </p>
             <Link
               href="/work"

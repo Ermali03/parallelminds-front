@@ -59,18 +59,32 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
           <div className="mt-16 grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-20">
             <div>
               <MonoLabel>Overview</MonoLabel>
-              <p className="mt-6 max-w-[58ch] text-[1.125rem] leading-relaxed tracking-[-0.02em]">
-                {project.description}
-              </p>
-
-              <div className="mt-10 rounded-2xl border border-line bg-card p-6">
-                <MonoLabel tone="accent">Why there are no metrics here</MonoLabel>
-                <p className="mt-3 max-w-[58ch] text-[0.9375rem] leading-relaxed text-ink-soft">
-                  This is a concept project built in-house, so there are no client results to report — and we are
-                  not going to invent any. It is here to show how we approach product thinking, structure, and
-                  craft. Real engagement outcomes will be published only once a client agrees to share them.
-                </p>
+              <div className="mt-6 max-w-[58ch] space-y-5 text-[1.125rem] leading-relaxed tracking-[-0.02em]">
+                {(project.overview ?? [project.description]).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
+
+              {project.concept ? (
+                <div className="mt-10 rounded-2xl border border-line bg-card p-6">
+                  <MonoLabel tone="accent">Why there are no metrics here</MonoLabel>
+                  <p className="mt-3 max-w-[58ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+                    This is a concept project built in-house, so there are no client results to report — and we
+                    are not going to invent any. It is here to show how we approach product thinking, structure,
+                    and craft. Real engagement outcomes will be published only once a client agrees to share
+                    them.
+                  </p>
+                </div>
+              ) : (
+                <div className="mt-10 rounded-2xl border border-line bg-card p-6">
+                  <MonoLabel tone="accent">About the numbers</MonoLabel>
+                  <p className="mt-3 max-w-[58ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+                    This is delivered client work. We publish performance and business results only when the
+                    client agrees to share them, so what you see here is the scope and the build — not invented
+                    statistics.
+                  </p>
+                </div>
+              )}
 
               <div className="mt-10 grid gap-3 sm:grid-cols-2">
                 <AbstractTile
@@ -90,6 +104,12 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
                   <dt className="mono-label">Industry</dt>
                   <dd className="mt-2 text-[1.0625rem] tracking-[-0.03em]">{project.industry}</dd>
                 </div>
+                {project.year ? (
+                  <div>
+                    <dt className="mono-label">Year</dt>
+                    <dd className="mt-2 text-[1.0625rem] tracking-[-0.03em]">{project.year}</dd>
+                  </div>
+                ) : null}
                 <div>
                   <dt className="mono-label">Services</dt>
                   <dd className="mt-3 flex flex-wrap gap-2">
@@ -108,7 +128,14 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
                 </div>
               </dl>
 
-              <Button href="/contact" variant="primary" className="mt-10 w-full">
+              {project.url ? (
+                <Button href={project.url} variant="secondary" className="mt-10 w-full">
+                  Visit the live site
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </Button>
+              ) : null}
+
+              <Button href="/contact" variant="primary" className={project.url ? 'mt-3 w-full' : 'mt-10 w-full'}>
                 Start a similar project
               </Button>
             </aside>
