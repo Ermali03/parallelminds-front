@@ -146,7 +146,7 @@ export const faqs: Faq[] = [
   {
     question: 'You are a new agency — why should we trust you with this?',
     answer:
-      'Because we tell you the truth up front. We do not invent client logos or results, and everything in our Work section is clearly labelled as a concept project. What we offer instead is a written plan before you commit, full ownership of everything we produce, and direct access to the partners doing the work. Judge us on the plan we send you.'
+      'Because we tell you the truth up front. We do not invent client logos or results — every item in our Work section is labelled for what it is, either delivered client work or an in-house concept project. Alongside that you get a written plan before you commit, full ownership of everything we produce, and direct access to the partners doing the work. Judge us on the plan we send you.'
   },
   {
     question: 'How much does a project cost?',
@@ -187,40 +187,103 @@ export const faqs: Faq[] = [
 
 export const workProjects: WorkProject[] = [
   {
+    slug: 'ludent-clinic',
+    title: 'LUDent Clinic',
+    industry: 'Healthcare · Dental',
+    description:
+      'A site for a dental and aesthetic clinic where every treatment has its own page, the results gallery still loads fast on a phone, and the clinic edits all of it themselves.',
+    services: ['Web design', 'Web development', 'CMS setup', 'SEO foundations'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Sanity CMS', 'Vercel'],
+    label: 'Client Project',
+    concept: false,
+    year: '2026',
+    url: 'https://ludentclinic.com',
+    overview: [
+      'LUDent is a dental and aesthetic clinic in Kosovo. Implants, orthodontics, veneers, whitening, plus the facial aesthetics side. Walk in and it feels closer to a spa than a dental office. That was the thing their old site never managed to show.',
+      'So we rebuilt it. Every treatment got its own page instead of one long list. The doctors got real profiles. Before-and-after cases went into a gallery that still loads properly on a phone, which matters more here than it sounds, because almost everyone finds a clinic on their phone. Appointment requests land straight with the clinic.',
+      'Anything the team changes often lives in Sanity. Treatments, doctors, new gallery cases: they edit it themselves, no developer in the loop. The site runs on Next.js and Vercel, and there is room to add a second language whenever they want one.'
+    ]
+  },
+  {
+    slug: 'lirimi-maintenance-dashboard',
+    title: 'Lirimi Maintenance Dashboard',
+    industry: 'Property Management',
+    description:
+      'One dashboard for a property maintenance company: clients, apartments, contracts, and who is allowed to change what. It replaced a stack of spreadsheets.',
+    services: ['Product design', 'Web application', 'API development', 'Role-based access'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL'],
+    label: 'Client Project',
+    concept: false,
+    year: '2026',
+    overview: [
+      'Lirimi looks after apartments and the shared common areas that come with them. Before this, all of it lived in spreadsheets and chat messages. Clients in one file, units in another, and a fair number of contract dates in somebody’s head.',
+      'What they wanted was one place the office could actually work from. We built the admin side of it: clients, apartments, contracts, and the user accounts on top. Roles decide who sees what, so an administrator and a staff member do not get the same screen. The whole interface is in Albanian, since that is what the people using it speak all day.',
+      'Behind it is a FastAPI backend on Postgres, with JWT auth and a typed layer between the two so the frontend cannot drift out of sync. Nothing exotic. It was built to be added to, because it will be.'
+    ]
+  },
+  {
     slug: 'concept-project-aurora',
     title: 'Aurora Platform',
     industry: 'Business SaaS',
-    description: 'A premium dashboard experience designed to make operations measurable and actionable.',
+    description:
+      'An operations dashboard built to answer one question fast: what needs attention today. Everything else is a click away instead of on the first screen.',
     services: ['UI/UX design', 'Web application', 'Automation workflows'],
     stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis'],
-    label: 'Concept Project'
+    label: 'Concept Project',
+    concept: true,
+    overview: [
+      'Most operations dashboards have the same flaw. They show everything, equally, all the time. So the person opening it at 9am scans twenty tiles looking for the two that actually changed overnight.',
+      'Aurora is our attempt at the opposite. The first screen carries what needs a decision today and nothing else. The rest still exists, one level down, where it is not competing for attention. Working out what gets demoted is most of the design effort here, and it is usually the part that gets skipped.',
+      'Next.js and TypeScript on the front, FastAPI behind it, Postgres for the record, Redis for the counts that would otherwise be recalculated on every single page load. We built it in-house to test the idea, so there is no client and no real data in it.'
+    ]
   },
   {
     slug: 'concept-project-violet-ops',
     title: 'VioletOps',
     industry: 'AI Automation',
-    description: 'An AI-assisted internal workflow that reduces repetitive triage and improves team throughput.',
+    description:
+      'An internal queue where the AI sorts the incoming work and drafts a reply, then waits for a person to approve it. The team checks instead of triages.',
     services: ['AI integration', 'Automation', 'Systems design'],
     stack: ['React', 'Node.js', 'Python', 'FastAPI', 'OpenAI'],
-    label: 'Concept Project'
+    label: 'Concept Project',
+    concept: true,
+    overview: [
+      'Support and operations teams lose a surprising share of the day to sorting. Read the request, decide whose problem it is, write more or less the same reply you wrote three times last week.',
+      'VioletOps takes that first pass. It reads what came in, routes it, drafts a response, and then stops. A person approves, edits, or bins it, and nothing reaches a customer without that step. That pause is deliberate. An AI queue that sends on its own fails far more expensively than it saves, and one bad automated reply costs more trust than a week of saved time is worth.',
+      'React and Node on the front, Python and FastAPI behind, with the model calls kept behind their own boundary so a provider can be swapped without unpicking the workflow. This one is an in-house build, not a client system.'
+    ]
   },
   {
     slug: 'concept-project-nova-commerce',
     title: 'Nova Commerce',
     industry: 'E-commerce',
-    description: 'A conversion-focused storefront experience with scalable content operations.',
+    description:
+      'A storefront where the product page loads before the visitor gives up, and the marketing team can change a campaign without booking developer time.',
     services: ['Web design', 'Performance optimization', 'CMS strategy'],
     stack: ['Next.js', 'TypeScript', 'Tailwind', 'Stripe', 'Vercel'],
-    label: 'Concept Project'
+    label: 'Concept Project',
+    concept: true,
+    overview: [
+      'A lot of storefronts lose the visitor before the product page has finished drawing. Heavy images, a stack of third-party scripts loading ahead of the content, and the person is already gone.',
+      'Nova treats speed as a design constraint rather than something measured at the end and apologised for. Product pages are rendered statically, images are sized for the device that asked for them, and analytics loads only once the page is usable. The other half of it is the content side. Campaigns, copy, and landing pages belong to the marketing team, because a storefront that needs a developer to change a price is a storefront that quietly stops getting updated.',
+      'Next.js on Vercel, Stripe for checkout, and a CMS layer over anything that changes more than once a quarter. Built in-house as a concept, so no real orders ever went through it.'
+    ]
   },
   {
     slug: 'concept-project-kinetica',
     title: 'Kinetica Systems',
     industry: 'Logistics',
-    description: 'A connected operations view that turns scattered tooling into one legible daily workflow.',
+    description:
+      'The six tools a dispatch team opens every morning, pulled onto one screen. Same data, one place to look, and nobody rebuilding the picture by hand.',
     services: ['Product design', 'Integrations', 'Reporting'],
     stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'Azure'],
-    label: 'Concept Project'
+    label: 'Concept Project',
+    concept: true,
+    overview: [
+      'A dispatch team starts the morning in half a dozen tabs. The tracking tool, the order system, a shared sheet somebody maintains by hand, email, and one or two more depending on the client.',
+      'Kinetica pulls them onto one screen. Not by replacing any of them, which never works and always gets proposed, but by reading from each and assembling the combined view. The integrations are not the hard part. The hard part is what to show when two systems disagree about the same shipment, and we chose to surface the conflict rather than silently pick a winner. An operator who knows the data is contradicting itself can act on that. One who is shown a confident wrong number cannot.',
+      'NestJS handles the connectors, Postgres holds the reconciled view, and it runs in Docker on Azure. Concept work, so the connectors read sample data rather than a real fleet.'
+    ]
   }
 ]
 
