@@ -9,6 +9,8 @@ import MonoLabel from '@/components/ui/MonoLabel'
 import PageHeader from '@/components/layout/PageHeader'
 import AbstractTile, { type TileVariant } from '@/components/visuals/AbstractTile'
 import ContactSection from '@/components/sections/ContactSection'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbJsonLd, canonical, serviceJsonLd } from '@/lib/seo'
 
 type Params = { slug: string }
 
@@ -23,7 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const service = services.find((s) => s.slug === slug)
   if (!service) return { title: 'Service not found' }
 
-  return { title: service.title, description: service.description }
+  return {
+    title: service.title,
+    description: service.description,
+    alternates: canonical(`/services/${service.slug}`)
+  }
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<Params> }) {
@@ -111,6 +117,16 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       </section>
 
       <ContactSection />
+      <JsonLd
+        data={[
+          serviceJsonLd(service),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Services', path: '/services' },
+            { name: service.title, path: `/services/${service.slug}` }
+          ])
+        ]}
+      />
     </>
   )
 }

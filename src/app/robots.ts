@@ -1,11 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { company } from '@/config/site'
+import { absoluteUrl, baseUrl } from '@/lib/seo'
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = company.url.replace(/\/$/, '')
-
   return {
-    rules: { userAgent: '*', allow: '/' },
-    sitemap: `${baseUrl}/sitemap.xml`
+    rules: { userAgent: '*', allow: '/', disallow: ['/privacy', '/terms'] },
+    sitemap: absoluteUrl('/sitemap.xml'),
+    host: baseUrl
   }
 }

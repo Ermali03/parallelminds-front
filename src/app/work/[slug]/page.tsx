@@ -10,6 +10,8 @@ import Tag from '@/components/ui/Tag'
 import PageHeader from '@/components/layout/PageHeader'
 import AbstractTile, { type TileVariant } from '@/components/visuals/AbstractTile'
 import ContactSection from '@/components/sections/ContactSection'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbJsonLd, canonical } from '@/lib/seo'
 
 type Params = { slug: string }
 
@@ -24,7 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const project = workProjects.find((p) => p.slug === slug)
   if (!project) return { title: 'Project not found' }
 
-  return { title: `${project.title} — ${project.label}`, description: project.description }
+  return {
+    title: `${project.title} — ${project.label}`,
+    description: project.description,
+    alternates: canonical(`/work/${project.slug}`)
+  }
 }
 
 export default async function WorkDetailPage({ params }: { params: Promise<Params> }) {
@@ -58,10 +64,11 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
               </p>
 
               <div className="mt-10 rounded-2xl border border-line bg-card p-6">
-                <MonoLabel tone="accent">Placeholder</MonoLabel>
+                <MonoLabel tone="accent">Why there are no metrics here</MonoLabel>
                 <p className="mt-3 max-w-[58ch] text-[0.9375rem] leading-relaxed text-ink-soft">
-                  This is a concept project, so there are no client results to report. Replace this block with real
-                  outcomes once a comparable engagement has shipped.
+                  This is a concept project built in-house, so there are no client results to report — and we are
+                  not going to invent any. It is here to show how we approach product thinking, structure, and
+                  craft. Real engagement outcomes will be published only once a client agrees to share them.
                 </p>
               </div>
 
@@ -125,6 +132,13 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
       </section>
 
       <ContactSection />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Work', path: '/work' },
+          { name: project.title, path: `/work/${project.slug}` }
+        ])}
+      />
     </>
   )
 }

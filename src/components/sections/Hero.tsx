@@ -39,7 +39,7 @@ export default function Hero() {
                 <AbstractTile variant="mesh" className="hidden h-20 w-28 rounded-lg sm:block" />
                 <div className="hidden sm:block">
                   <MonoLabel tone="invert">Digital Product Agency</MonoLabel>
-                  <div className="mono-label mono-label-invert mt-2">Est. Placeholder</div>
+                  <div className="mono-label mono-label-invert mt-2">{company.responseTime}</div>
                 </div>
               </div>
               <MonoLabel tone="invert" className="text-right">
@@ -64,11 +64,12 @@ export default function Hero() {
               <div className="max-w-[42ch]">
                 <MonoLabel tone="invert">{company.tagline}</MonoLabel>
                 <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/60">
-                  ParallelMinds brings strategy, design, engineering, and automation together to turn ambitious
-                  ideas into powerful digital experiences.
+                  ParallelMinds is a digital product agency. We bring strategy, design, engineering, and AI
+                  automation together to turn ambitious ideas into websites, applications, and SaaS products that
+                  earn their place in the business.
                 </p>
                 <div className="mono-label mono-label-invert mt-6">
-                  Websites · Applications · AI · Automation
+                  Websites · Applications · AI · Automation · Social
                 </div>
               </div>
 

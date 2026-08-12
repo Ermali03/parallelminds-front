@@ -2,21 +2,16 @@
 
 import { useMemo, useState } from 'react'
 import Button from '@/components/ui/Button'
+import { company } from '@/config/site'
+import {
+  emptyContactPayload,
+  isContactValid,
+  validateContact,
+  type ContactErrors,
+  type ContactPayload
+} from '@/lib/contact'
 
-type FormState = {
-  name: string
-  email: string
-  company: string
-  projectType: string
-  estimatedBudget: string
-  description: string
-  timeline: string
-  consent: boolean
-}
-
-type Errors = Partial<Record<keyof FormState, string>>
-
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+type Status = 'idle' | 'submitting' | 'success' | 'error'
 
 const fieldClass =
   'w-full border-0 border-b border-line bg-transparent px-0 py-3 text-[0.9375rem] tracking-tight text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-ink'
@@ -24,63 +19,62 @@ const fieldClass =
 const labelClass = 'mono-label block'
 
 export default function ContactForm() {
-  const [values, setValues] = useState<FormState>({
-    name: '',
-    email: '',
-    company: '',
-    projectType: '',
-    estimatedBudget: '',
-    description: '',
-    timeline: '',
-    consent: false
-  })
-  const [errors, setErrors] = useState<Errors>({})
-  const [submitted, setSubmitted] = useState(false)
+  const [values, setValues] = useState<ContactPayload>(emptyContactPayload)
+  const [website, setWebsite] = useState('')
+  const [errors, setErrors] = useState<ContactErrors>({})
+  const [status, setStatus] = useState<Status>('idle')
+  const [message, setMessage] = useState('')
 
-  const canSubmit = useMemo(() => {
-    return (
-      values.name.trim().length > 1 &&
-      emailRegex.test(values.email.trim()) &&
-      values.company.trim().length > 1 &&
-      values.projectType.trim().length > 1 &&
-      values.estimatedBudget.trim().length > 0 &&
-      values.description.trim().length > 10 &&
-      values.consent
-    )
-  }, [values])
+  const canSubmit = useMemo(() => isContactValid(values), [values])
 
-  const validate = (): boolean => {
-    const next: Errors = {}
-    if (values.name.trim().length < 2) next.name = 'Please enter your name.'
-    if (!emailRegex.test(values.email.trim())) next.email = 'Please enter a valid email.'
-    if (values.company.trim().length < 2) next.company = 'Please enter your company.'
-    if (values.projectType.trim().length < 2) next.projectType = 'Please select a project type.'
-    if (values.estimatedBudget.trim().length < 1) next.estimatedBudget = 'Please add an estimated budget.'
-    if (values.description.trim().length < 10) next.description = 'Please describe your project.'
-    if (!values.consent) next.consent = 'Consent is required to submit.'
-    setErrors(next)
-    return Object.keys(next).length === 0
-  }
-
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(false)
-    if (!validate()) return
-    setSubmitted(true)
+
+    const nextErrors = validateContact(values)
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) return
+
+    setStatus('submitting')
+    setMessage('')
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...values, website })
+      })
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
+        if (data.errors) setErrors(data.errors)
+        setStatus('error')
+        setMessage(data.error ?? 'Please check the highlighted fields and try again.')
+        return
+      }
+
+      setValues(emptyContactPayload)
+      setStatus('success')
+      setMessage(
+        `Thank you — your inquiry has been sent. One of the partners will reply within two business days. If it is urgent, email us directly at ${company.email}.`
+      )
+    } catch {
+      setStatus('error')
+      setMessage(`We could not reach the server. Please email us directly at ${company.email}.`)
+    }
   }
 
-  const setField = <K extends keyof FormState>(key: K, next: FormState[K]) => {
+  const setField = <K extends keyof ContactPayload>(key: K, next: ContactPayload[K]) => {
     setValues((v) => ({ ...v, [key]: next }))
   }
 
-  const errorFor = (key: keyof FormState) =>
+  const errorFor = (key: keyof ContactPayload) =>
     errors[key] ? (
-      <p id={`${key}-error`} role="alert" className="mt-2 text-[0.75rem] text-accent-ink-ink">
+      <p id={`${key}-error`} role="alert" className="mt-2 text-[0.75rem] text-danger">
         {errors[key]}
       </p>
     ) : null
 
-  const a11y = (key: keyof FormState) => ({
+  const a11y = (key: keyof ContactPayload) => ({
     'aria-invalid': errors[key] ? (true as const) : undefined,
     'aria-describedby': errors[key] ? `${key}-error` : undefined
   })
@@ -154,6 +148,7 @@ export default function ContactForm() {
           <option value="AI & Automation">AI &amp; Automation</option>
           <option value="SaaS">SaaS</option>
           <option value="Design">Design</option>
+          <option value="Social Media Management">Social Media Management</option>
           <option value="Integrations">Integrations</option>
         </select>
         {errorFor('projectType')}
@@ -218,21 +213,34 @@ export default function ContactForm() {
         {errorFor('consent')}
       </div>
 
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       <div className="sm:col-span-2">
         <Button
           type="submit"
-          disabled={!canSubmit}
+          disabled={!canSubmit || status === 'submitting'}
           variant="primary"
           className="w-full sm:w-auto"
           ariaLabel="Send project inquiry"
         >
-          Send Project Inquiry
+          {status === 'submitting' ? 'Sending…' : 'Send Project Inquiry'}
         </Button>
 
-        <p aria-live="polite" className="mt-4 text-[0.875rem] text-ink-soft">
-          {submitted
-            ? 'Inquiry captured. Replace this placeholder with your real submit handler when ready.'
-            : ''}
+        <p
+          aria-live="polite"
+          className={`mt-4 text-[0.875rem] ${status === 'error' ? 'text-danger' : 'text-ink-soft'}`}
+        >
+          {message}
         </p>
       </div>
     </form>

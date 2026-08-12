@@ -66,7 +66,7 @@ export default function ServicesSection() {
           {/* Preview panel for the focused service */}
           <div>
             <div className="grid grid-cols-2 gap-3">
-              <AbstractTile variant={variants[active]} className="aspect-[4/5] rounded-xl" />
+              <AbstractTile variant={variants[active % variants.length]} className="aspect-[4/5] rounded-xl" />
               <AbstractTile
                 variant={variants[(active + 2) % variants.length]}
                 className="aspect-[4/5] rounded-xl"

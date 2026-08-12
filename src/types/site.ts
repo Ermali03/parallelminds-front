@@ -17,11 +17,10 @@ export type WorkProject = {
   label: string
 }
 
-export type Founder = {
-  name: string
-  role: string
-  bio: string
-  socials: { label: string; href: string }[]
+export type Partner = {
+  discipline: string
+  focus: string
+  description: string
 }
 
 export type ProcessStage = { title: string; description: string }
@@ -41,3 +40,7 @@ export type EngagementModel = {
 }
 
 export type TechnologyGroup = { name: string; items: string[] }
+
+export type Faq = { question: string; answer: string }
+
+export type Commitment = { title: string; description: string }

@@ -19,6 +19,7 @@
   --color-accent: #03b3b1;
   --color-accent-ink: #0a7a78;
   --color-brand: #212a33;
+  --color-danger: #b3261e;
 
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;

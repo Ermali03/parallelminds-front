@@ -2,11 +2,14 @@ import type { Metadata } from 'next'
 import PageHeader from '@/components/layout/PageHeader'
 import WorkSection from '@/components/sections/WorkSection'
 import ContactSection from '@/components/sections/ContactSection'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbJsonLd, canonical } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Work',
+  title: 'Our Work & Concept Projects',
   description:
-    'Concept projects that show how ParallelMinds approaches product, structure, and craft. Not client engagements.'
+    'Concept projects that show how our digital agency approaches product, structure, and craft — labelled honestly as in-house work rather than client engagements.',
+  alternates: canonical('/work')
 }
 
 export default function WorkPage() {
@@ -20,6 +23,12 @@ export default function WorkPage() {
       />
       <WorkSection />
       <ContactSection />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Work', path: '/work' }
+        ])}
+      />
     </>
   )
 }

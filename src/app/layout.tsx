@@ -4,7 +4,9 @@ import { Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import '@/app/globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import JsonLd from '@/components/seo/JsonLd'
 import { company } from '@/config/site'
+import { baseUrl, canonical, organizationJsonLd, websiteJsonLd } from '@/lib/seo'
 
 const interTight = Inter_Tight({
   subsets: ['latin'],
@@ -24,33 +26,46 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${company.name} — ${company.tagline}`,
-    template: `%s | ${company.name}`
+    default: `${company.shortName} — Digital Product Agency for Web, Apps & AI Automation`,
+    template: `%s | ${company.shortName} Digital Agency`
   },
-  description: company.supportingMessage,
-  metadataBase: new URL(company.url),
+  description: company.seoDescription,
+  metadataBase: new URL(baseUrl),
+  applicationName: company.name,
+  authors: [{ name: company.name, url: baseUrl }],
+  creator: company.name,
+  publisher: company.name,
+  keywords: company.keywords,
+  alternates: canonical('/'),
+  category: 'Technology',
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  formatDetection: { email: false, address: false, telephone: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1
+    }
+  },
   openGraph: {
     type: 'website',
     siteName: company.name,
-    title: `${company.name} — ${company.tagline}`,
-    description: company.supportingMessage,
-    url: company.url
+    title: `${company.shortName} — Digital Product Agency for Web, Apps & AI Automation`,
+    description: company.seoDescription,
+    url: baseUrl,
+    locale: 'en_US'
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${company.name} — ${company.tagline}`,
-    description: company.supportingMessage
+    title: `${company.shortName} — Digital Product Agency for Web, Apps & AI Automation`,
+    description: company.seoDescription
   }
-}
-
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: company.name,
-  url: company.url,
-  description: company.supportingMessage,
-  email: company.email,
-  slogan: company.tagline
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -66,10 +81,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
       </body>
     </html>
   )

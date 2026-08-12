@@ -1,9 +1,11 @@
 import type {
   Advantage,
   AutomationArea,
+  Commitment,
   EngagementModel,
-  Founder,
+  Faq,
   NavItem,
+  Partner,
   ProcessStage,
   Service,
   TechnologyGroup,
@@ -16,12 +18,38 @@ export const company = {
   wordmark: 'PARALLELMINDS',
   tagline: 'Three Minds. Infinite Possibilities.',
   supportingMessage: 'We design, build, and automate digital products that move businesses forward.',
+  seoDescription:
+    'ParallelMinds is a digital agency building fast websites, web and mobile applications, AI automation, and SaaS products, and managing social media content and video production. Strategy, design, engineering, and content in one team.',
   email: 'info@parallelminds.de',
-  /* Placeholder — replace with the production domain before launch. */
   url: 'https://parallelminds.de',
-  /* Placeholder — replace with the real registered location. */
-  location: 'Location Placeholder',
-  hours: 'Monday – Friday · 09:00 – 18:00'
+  location: 'Ferizaj 70000 Kosovo XK',
+  address: {
+    locality: 'Ferizaj',
+    postalCode: '70000',
+    countryCode: 'XK',
+    countryName: 'Kosovo'
+  },
+  hours: 'Monday – Friday · 09:00 – 18:00',
+  responseTime: 'Replies within 2 business days',
+  serviceAreas: ['Kosovo', 'European Union', 'Remote worldwide'],
+  keywords: [
+    'digital agency',
+    'digital product agency',
+    'web development agency',
+    'web design agency',
+    'AI automation agency',
+    'SaaS development company',
+    'mobile app development',
+    'UI UX design agency',
+    'Next.js development agency',
+    'business process automation',
+    'social media management agency',
+    'social media content creation',
+    'video editing services',
+    'content marketing agency',
+    'software agency Kosovo',
+    'digital agency Europe'
+  ]
 }
 
 export const navItems: NavItem[] = [
@@ -34,48 +62,126 @@ export const navItems: NavItem[] = [
 ]
 
 export const socialLinks: NavItem[] = [
-  { label: 'LinkedIn', href: '#' },
-  { label: 'GitHub', href: '#' },
-  { label: 'Instagram', href: '#' },
-  { label: 'X', href: '#' }
+  { label: 'GitHub', href: 'https://github.com/Parallel-Minds-LLC' },
+  { label: 'Instagram', href: 'https://www.instagram.com/parallelmindsllc/' }
 ]
 
 export const services: Service[] = [
   {
     slug: 'web-design-development',
     title: 'Web Design & Development',
-    description: 'Fast, modern, conversion-focused websites built around your business.',
-    bullets: ['Design systems', 'Performance optimization', 'SEO-ready builds']
+    description:
+      'Fast, modern, conversion-focused websites built around your business — designed to rank, load quickly, and turn visitors into enquiries.',
+    bullets: ['Design systems', 'Core Web Vitals performance', 'SEO-ready builds']
   },
   {
     slug: 'web-mobile-applications',
     title: 'Web & Mobile Applications',
-    description: 'Scalable applications designed for real users and long-term growth.',
+    description:
+      'Scalable web and mobile applications designed for real users and long-term growth, not just a launch-day demo.',
     bullets: ['User-centric UX', 'Scalable architecture', 'Reliable releases']
   },
   {
     slug: 'ai-automation',
     title: 'AI & Automation',
-    description: 'Intelligent systems that reduce repetitive work and improve operations.',
+    description:
+      'Intelligent systems and AI workflows that cut repetitive work, connect the tools you already pay for, and give your team hours back.',
     bullets: ['AI agent workflows', 'Tool integrations', 'Operational reporting']
   },
   {
     slug: 'saas-product-development',
     title: 'SaaS Product Development',
-    description: 'Complete product development—from early concept to production.',
+    description:
+      'Complete SaaS product development — from early concept and architecture through to a production system you can sell.',
     bullets: ['Roadmaps to release', 'Product instrumentation', 'Security-minded delivery']
   },
   {
     slug: 'ui-ux-product-design',
     title: 'UI/UX & Product Design',
-    description: 'Clear, intuitive interfaces that make complex products easy to use.',
+    description:
+      'Clear, intuitive interfaces that make complex products easy to use — and easy for your team to keep building on.',
     bullets: ['UX strategy', 'Interactive prototypes', 'Design-to-build consistency']
   },
   {
     slug: 'integrations-infrastructure',
     title: 'Integrations & Infrastructure',
-    description: 'Reliable APIs, payments, cloud services, analytics, and business-system integrations.',
+    description:
+      'Reliable APIs, payments, cloud services, analytics, and business-system integrations that hold up under real traffic.',
     bullets: ['API integrations', 'Cloud infrastructure', 'Observability and monitoring']
+  },
+  {
+    slug: 'social-media-management',
+    title: 'Social Media Management',
+    description:
+      'Content that keeps your brand visible — posts, reels, and video edits planned, produced, and published on a schedule you can actually rely on.',
+    bullets: ['Content calendars', 'Post & reel design', 'Video editing', 'Scheduling and publishing']
+  }
+]
+
+export const commitments: Commitment[] = [
+  {
+    title: 'A reply within two business days',
+    description: 'Every enquiry gets read by one of the partners, not a sales queue. You will hear back either way.'
+  },
+  {
+    title: 'A written plan before any invoice',
+    description: 'Scope, approach, timeline, and cost in writing first. You decide with the numbers in front of you.'
+  },
+  {
+    title: 'You own everything we produce',
+    description: 'Code, designs, and accounts are yours. No lock-in, no licence you have to keep paying us for.'
+  },
+  {
+    title: 'One point of contact throughout',
+    description: 'You talk directly to the people doing the work — no account manager relaying messages.'
+  }
+]
+
+export const faqs: Faq[] = [
+  {
+    question: 'What does ParallelMinds actually do?',
+    answer:
+      'We are a digital product agency. We design and build websites, web and mobile applications, and SaaS products, and we automate the manual work around them using AI and system integrations. Strategy, design, and engineering sit in one team, so nothing gets lost in a handover.'
+  },
+  {
+    question: 'You are a new agency — why should we trust you with this?',
+    answer:
+      'Because we tell you the truth up front. We do not invent client logos or results, and everything in our Work section is clearly labelled as a concept project. What we offer instead is a written plan before you commit, full ownership of everything we produce, and direct access to the partners doing the work. Judge us on the plan we send you.'
+  },
+  {
+    question: 'How much does a project cost?',
+    answer:
+      'It depends on scope, and we will not pretend otherwise. After a short conversation we send a written proposal with a fixed scope and a clear price, so you are never guessing. Smaller marketing websites and larger custom platforms sit at very different points, which is why we quote per engagement rather than publishing a fixed price list.'
+  },
+  {
+    question: 'How long does a project take?',
+    answer:
+      'A focused marketing website is usually measured in weeks; a custom application or SaaS platform in months. We give you a stage-by-stage timeline in the proposal, and you see working progress throughout rather than waiting for one big reveal at the end.'
+  },
+  {
+    question: 'Who owns the code and the designs?',
+    answer:
+      'You do. Repositories, design files, domains, and cloud accounts are handed over in your name, with documentation. If you ever want to move to another team, nothing about our setup stops you.'
+  },
+  {
+    question: 'What happens after launch?',
+    answer:
+      'We stay available. Every project ends with a support window, and most clients continue on a monthly retainer for maintenance, monitoring, and ongoing improvements. Launch is the point where the useful data starts arriving, so it is the worst possible moment to disappear.'
+  },
+  {
+    question: 'Can you run our social media as well as build the site?',
+    answer:
+      'Yes, and the two work better together. We plan content calendars, design posts and reels, edit video, and publish on a schedule so your channels stay active without someone on your team having to think about it every morning. Because we also build the website, the messaging, visuals, and landing pages stay consistent instead of pulling in different directions.'
+  },
+  {
+    question: 'Do you work with clients outside Kosovo?',
+    answer:
+      'Yes. We are based in Ferizaj, Kosovo, and work remotely with clients across the European Union and beyond. Everything runs through shared documents, scheduled calls, and visible progress, so distance is not a factor in how the work gets done.'
+  },
+  {
+    question: 'How do we start?',
+    answer:
+      'Send us the project inquiry form or an email describing what you want to build, improve, or automate. We reply within two business days with our reading of the problem, the path we would take, and what it would involve. There is no charge for that conversation.'
   }
 ]
 
@@ -198,24 +304,24 @@ export const engagementModels: EngagementModel[] = [
   }
 ]
 
-export const founders: Founder[] = [
+export const partners: Partner[] = [
   {
-    name: 'Name Placeholder',
-    role: 'Role Placeholder',
-    bio: 'Short biography placeholder.',
-    socials: [{ label: 'LinkedIn', href: '#' }]
+    discipline: 'Strategy & Product',
+    focus: 'What gets built, and why',
+    description:
+      'Turns a business goal into a scope a team can actually deliver. Owns priorities, requirements, and the trade-offs that decide whether a project ships on time or drifts.'
   },
   {
-    name: 'Name Placeholder',
-    role: 'Role Placeholder',
-    bio: 'Short biography placeholder.',
-    socials: [{ label: 'LinkedIn', href: '#' }]
+    discipline: 'Design & Experience',
+    focus: 'How it feels to use',
+    description:
+      'Owns the interface, the user journey, and the design system behind them. Makes complex products legible, so people can use them without being trained first.'
   },
   {
-    name: 'Name Placeholder',
-    role: 'Role Placeholder',
-    bio: 'Short biography placeholder.',
-    socials: [{ label: 'LinkedIn', href: '#' }]
+    discipline: 'Engineering & Infrastructure',
+    focus: 'How it holds up',
+    description:
+      'Owns architecture, code quality, integrations, and everything that has to keep running after launch. Builds for the second year, not just the first release.'
   }
 ]
 
@@ -223,7 +329,11 @@ export const technologyGroups: TechnologyGroup[] = [
   { name: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
   { name: 'Backend', items: ['Laravel', 'Node.js', 'NestJS', 'Python', 'FastAPI'] },
   { name: 'Data & Infrastructure', items: ['PostgreSQL', 'Redis', 'Docker', 'Railway', 'Vercel', 'Azure'] },
-  { name: 'Business & AI', items: ['Stripe', 'Supabase', 'OpenAI', 'Automation platforms', 'Analytics'] }
+  { name: 'Business & AI', items: ['Stripe', 'Supabase', 'OpenAI', 'Automation platforms', 'Analytics'] },
+  {
+    name: 'Content & Social',
+    items: ['Figma', 'Adobe Premiere Pro', 'After Effects', 'Meta Business Suite', 'Scheduling tools']
+  }
 ]
 
 /* Capabilities we work with — deliberately not presented as partnerships. */
@@ -236,5 +346,7 @@ export const capabilities: string[] = [
   'Node.js',
   'AI Integrations',
   'Cloud Infrastructure',
-  'Automation'
+  'Automation',
+  'Social Media',
+  'Video Editing'
 ]

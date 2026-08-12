@@ -1,8 +1,9 @@
+import { Check } from 'lucide-react'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
 import SectionHeading from '@/components/ui/SectionHeading'
 import ContactForm from '@/components/sections/ContactForm'
-import { company } from '@/config/site'
+import { commitments, company } from '@/config/site'
 
 /**
  * `showHeading={false}` is for pages that already lead with this headline in
@@ -47,7 +48,26 @@ export default function ContactSection({ showHeading = true }: { showHeading?: b
                 <dt className="mono-label">Location</dt>
                 <dd className="mt-2 text-[1.0625rem] tracking-[-0.03em] text-ink-soft">{company.location}</dd>
               </div>
+              <div>
+                <dt className="mono-label">Response time</dt>
+                <dd className="mt-2 text-[1.0625rem] tracking-[-0.03em] text-ink-soft">{company.responseTime}</dd>
+              </div>
             </dl>
+
+            <div className="mt-12 border-t border-line pt-8">
+              <h3 className="mono-label">What you get when you send this</h3>
+              <ul className="mt-6 space-y-5">
+                {commitments.map((commitment) => (
+                  <li key={commitment.title} className="flex gap-3">
+                    <Check size={16} aria-hidden="true" className="mt-1 shrink-0 text-accent-ink" />
+                    <div>
+                      <p className="text-[0.9375rem] font-medium tracking-[-0.02em]">{commitment.title}</p>
+                      <p className="mt-1 text-[0.875rem] leading-relaxed text-ink-soft">{commitment.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <ContactForm />
