@@ -1,26 +1,28 @@
+import { getLocale } from 'next-intl/server'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { technologyGroups } from '@/config/site'
+import { getContent } from '@/i18n/content'
 
-export default function TechnologySection() {
+export default async function TechnologySection() {
+  const locale = await getLocale()
+  const t = getContent(locale)
+  const tech = t.ui.technology
+
   return (
     <section id="technology" className="py-24 sm:py-32" aria-labelledby="technology-title">
       <Container>
         <div className="flex items-start justify-between gap-6">
-          <MonoLabel>Technology</MonoLabel>
-          <MonoLabel className="text-right">Stack</MonoLabel>
+          <MonoLabel>{tech.label}</MonoLabel>
+          <MonoLabel className="text-right">{tech.stack}</MonoLabel>
         </div>
 
         <div className="mt-10">
-          <SectionHeading
-            title={<span id="technology-title">The Tools We Reach For.</span>}
-            description="Chosen for longevity and maintainability, not novelty. Everything here is defined in one configuration file so it stays current."
-          />
+          <SectionHeading title={<span id="technology-title">{tech.title}</span>} description={tech.description} />
         </div>
 
         <div className="mt-16 grid gap-px border-t border-line bg-line lg:grid-cols-4">
-          {technologyGroups.map((group) => (
+          {t.technologyGroups.map((group) => (
             <div key={group.name} className="bg-paper py-8 lg:px-6 lg:first:pl-0">
               <h3 className="mono-label text-ink">{group.name}</h3>
               <ul className="mt-5 space-y-2.5">

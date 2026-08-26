@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { company } from '@/config/site'
-import { validateContact, type ContactPayload } from '@/lib/contact'
+import { invalidFields, type ContactPayload } from '@/lib/contact'
 
 const FROM_ADDRESS = process.env.CONTACT_FROM_EMAIL ?? 'onboarding@resend.dev'
 const TO_ADDRESS = process.env.CONTACT_TO_EMAIL ?? company.email
@@ -64,9 +64,10 @@ export async function POST(request: Request) {
     consent: Boolean(body.consent)
   }
 
-  const errors = validateContact(payload)
-  if (Object.keys(errors).length > 0) {
-    return NextResponse.json({ errors }, { status: 422 })
+  const fields = invalidFields(payload)
+  if (fields.length > 0) {
+    // Return the failing field names; the client renders localized messages.
+    return NextResponse.json({ fields }, { status: 422 })
   }
 
   const apiKey = process.env.RESEND_API_KEY

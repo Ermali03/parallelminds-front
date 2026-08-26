@@ -1,11 +1,16 @@
-import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import { getLocale } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
 import AbstractTile from '@/components/visuals/AbstractTile'
-import { company } from '@/config/site'
+import { getContent } from '@/i18n/content'
 
-export default function Hero() {
+export default async function Hero() {
+  const locale = await getLocale()
+  const t = getContent(locale)
+  const h = t.ui.hero
+
   return (
     <section className="pt-2 pb-6" aria-labelledby="hero-title">
       <Container size="wide">
@@ -38,12 +43,12 @@ export default function Hero() {
               <div className="flex items-start gap-4">
                 <AbstractTile variant="mesh" className="hidden h-20 w-28 rounded-lg sm:block" />
                 <div className="hidden sm:block">
-                  <MonoLabel tone="invert">Digital Product Agency</MonoLabel>
-                  <div className="mono-label mono-label-invert mt-2">{company.responseTime}</div>
+                  <MonoLabel tone="invert">{h.agencyLabel}</MonoLabel>
+                  <div className="mono-label mono-label-invert mt-2">{t.company.responseTime}</div>
                 </div>
               </div>
               <MonoLabel tone="invert" className="text-right">
-                Three Minds
+                {h.threeMinds}
               </MonoLabel>
             </div>
 
@@ -55,22 +60,16 @@ export default function Hero() {
                 id="hero-title"
                 className="display max-w-[15ch] text-[2.25rem] leading-[1] sm:text-[3.25rem] lg:text-[4.25rem]"
               >
-                We Build Digital Products That Move Businesses Forward.
+                {h.title}
               </h1>
             </div>
 
             {/* Bottom rail */}
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <div className="max-w-[42ch]">
-                <MonoLabel tone="invert">{company.tagline}</MonoLabel>
-                <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/60">
-                  ParallelMinds is a digital product agency. We bring strategy, design, engineering, and AI
-                  automation together to turn ambitious ideas into websites, applications, and SaaS products that
-                  earn their place in the business.
-                </p>
-                <div className="mono-label mono-label-invert mt-6">
-                  Websites · Applications · AI · Automation · Social
-                </div>
+                <MonoLabel tone="invert">{t.company.tagline}</MonoLabel>
+                <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/60">{h.paragraph}</p>
+                <div className="mono-label mono-label-invert mt-6">{h.servicesLine}</div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[520px]">
@@ -87,7 +86,7 @@ export default function Hero() {
                     className="self-end transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                   <span className="font-mono text-[0.625rem] font-medium uppercase leading-tight tracking-[0.14em]">
-                    Let&rsquo;s Collaborate
+                    {h.collaborate}
                   </span>
                 </Link>
               </div>

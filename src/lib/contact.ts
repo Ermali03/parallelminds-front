@@ -9,7 +9,9 @@ export type ContactPayload = {
   consent: boolean
 }
 
-export type ContactErrors = Partial<Record<keyof ContactPayload, string>>
+export type ContactField = keyof ContactPayload
+
+export type ContactErrors = Partial<Record<ContactField, string>>
 
 export const emptyContactPayload: ContactPayload = {
   name: '',
@@ -24,20 +26,25 @@ export const emptyContactPayload: ContactPayload = {
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function validateContact(values: ContactPayload): ContactErrors {
-  const errors: ContactErrors = {}
+/**
+ * Returns the list of fields that fail validation. Messages are resolved by the
+ * caller from the active locale, so validation stays language-agnostic and can
+ * run on both the client and the server.
+ */
+export function invalidFields(values: ContactPayload): ContactField[] {
+  const fields: ContactField[] = []
 
-  if (values.name.trim().length < 2) errors.name = 'Please enter your name.'
-  if (!emailRegex.test(values.email.trim())) errors.email = 'Please enter a valid email.'
-  if (values.company.trim().length < 2) errors.company = 'Please enter your company.'
-  if (values.projectType.trim().length < 2) errors.projectType = 'Please select a project type.'
-  if (values.estimatedBudget.trim().length < 1) errors.estimatedBudget = 'Please add an estimated budget.'
-  if (values.description.trim().length < 10) errors.description = 'Please describe your project.'
-  if (!values.consent) errors.consent = 'Consent is required to submit.'
+  if (values.name.trim().length < 2) fields.push('name')
+  if (!emailRegex.test(values.email.trim())) fields.push('email')
+  if (values.company.trim().length < 2) fields.push('company')
+  if (values.projectType.trim().length < 2) fields.push('projectType')
+  if (values.estimatedBudget.trim().length < 1) fields.push('estimatedBudget')
+  if (values.description.trim().length < 10) fields.push('description')
+  if (!values.consent) fields.push('consent')
 
-  return errors
+  return fields
 }
 
 export function isContactValid(values: ContactPayload): boolean {
-  return Object.keys(validateContact(values)).length === 0
+  return invalidFields(values).length === 0
 }

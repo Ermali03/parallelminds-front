@@ -1,15 +1,36 @@
 import type { Metadata } from 'next'
 import type { Faq, Service } from '@/types/site'
 import { company, faqs, services, socialLinks } from '@/config/site'
+import { routing } from '@/i18n/routing'
 
 export const baseUrl = company.url.replace(/\/$/, '')
 
-export function absoluteUrl(path: string): string {
-  return path === '/' ? baseUrl : `${baseUrl}${path}`
+/**
+ * Builds an absolute URL for a path in a given locale. The default locale has
+ * no prefix (`/services`); other locales are prefixed (`/de/services`).
+ */
+export function absoluteUrl(path: string, locale: string = routing.defaultLocale): string {
+  const prefix = locale === routing.defaultLocale ? '' : `/${locale}`
+  const combined = `${prefix}${path === '/' ? '' : path}`
+  return combined ? `${baseUrl}${combined}` : baseUrl
 }
 
-export function canonical(path: string): Metadata['alternates'] {
-  return { canonical: absoluteUrl(path) }
+/**
+ * Canonical URL for the active locale plus `hreflang` alternates for every
+ * locale, so search engines index each language version correctly.
+ */
+export function canonical(path: string, locale: string = routing.defaultLocale): Metadata['alternates'] {
+  const languages = Object.fromEntries(
+    routing.locales.map((l) => [l, absoluteUrl(path, l)])
+  ) as Record<string, string>
+
+  return {
+    canonical: absoluteUrl(path, locale),
+    languages: {
+      ...languages,
+      'x-default': absoluteUrl(path, routing.defaultLocale)
+    }
+  }
 }
 
 const organizationId = `${baseUrl}/#organization`
@@ -75,20 +96,20 @@ export function faqJsonLd(items: Faq[] = faqs) {
   }
 }
 
-export function serviceJsonLd(service: Service) {
+export function serviceJsonLd(service: Service, locale?: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: service.title,
     description: service.description,
-    url: absoluteUrl(`/services/${service.slug}`),
+    url: absoluteUrl(`/services/${service.slug}`, locale),
     serviceType: service.title,
     provider: { '@id': organizationId },
     areaServed: company.serviceAreas.map((name) => ({ '@type': 'Place', name }))
   }
 }
 
-export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
+export function breadcrumbJsonLd(trail: { name: string; path: string }[], locale?: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -96,7 +117,7 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
       '@type': 'ListItem',
       position: i + 1,
       name: crumb.name,
-      item: absoluteUrl(crumb.path)
+      item: absoluteUrl(crumb.path, locale)
     }))
   }
 }

@@ -1,26 +1,28 @@
+import { getLocale } from 'next-intl/server'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { processStages } from '@/config/site'
+import { getContent } from '@/i18n/content'
 
-export default function ProcessSection() {
+export default async function ProcessSection() {
+  const locale = await getLocale()
+  const t = getContent(locale)
+  const p = t.ui.process
+
   return (
     <section id="process" className="border-t border-line py-24 sm:py-32" aria-labelledby="process-title">
       <Container>
         <div className="flex items-start justify-between gap-6">
-          <MonoLabel>How We Work</MonoLabel>
-          <MonoLabel className="text-right">Five Stages</MonoLabel>
+          <MonoLabel>{p.label}</MonoLabel>
+          <MonoLabel className="text-right">{p.fiveStages}</MonoLabel>
         </div>
 
         <div className="mt-10">
-          <SectionHeading
-            title="Five Stages, No Surprises."
-            description="Every engagement runs through the same sequence, so you always know what is happening now and what comes next."
-          />
+          <SectionHeading title={<span id="process-title">{p.title}</span>} description={p.description} />
         </div>
 
         <ol className="mt-16">
-          {processStages.map((stage, i) => (
+          {t.processStages.map((stage, i) => (
             <li
               key={stage.title}
               className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-6 gap-y-2 border-t border-line py-7 last:border-b sm:grid-cols-[5rem_minmax(0,16rem)_minmax(0,1fr)]"
