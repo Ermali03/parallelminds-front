@@ -1,39 +1,41 @@
-import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import { getLocale } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
 import Tag from '@/components/ui/Tag'
 import AbstractTile, { type TileVariant } from '@/components/visuals/AbstractTile'
-import { workProjects } from '@/config/site'
+import { getContent } from '@/i18n/content'
 
 const variants: TileVariant[] = ['grid', 'signal', 'stack', 'aperture']
 
-export default function WorkSection() {
+export default async function WorkSection() {
+  const locale = await getLocale()
+  const t = getContent(locale)
+  const w = t.ui.work
+
   return (
     <section id="work" className="bg-night py-24 text-white sm:py-32" aria-labelledby="work-title">
       <Container>
         <div className="flex items-start justify-between gap-6">
-          <MonoLabel tone="invert">Selected Work</MonoLabel>
+          <MonoLabel tone="invert">{w.label}</MonoLabel>
           <MonoLabel tone="invert" className="text-right">
-            Client Projects &amp; Concepts
+            {w.clientConcepts}
           </MonoLabel>
         </div>
 
         <div className="mt-14 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <h2 id="work-title" className="display max-w-[16ch] text-[2rem] sm:text-[2.75rem] lg:text-[3.5rem]">
-            Our Work Doesn&rsquo;t Fade. It Stays With You.
+            {w.title}
           </h2>
           <div className="max-w-[36ch]">
-            <p className="text-[0.9375rem] leading-relaxed text-white/55">
-              Client projects we have shipped, alongside concept work built in-house — each labelled for what it
-              is, so you always know what you are looking at.
-            </p>
+            <p className="text-[0.9375rem] leading-relaxed text-white/55">{w.paragraph}</p>
             <Link
               href="/work"
               className="group mt-5 inline-flex items-center gap-2 text-[0.8125rem] font-medium tracking-tight text-white"
             >
               <span className="border-b border-white/40 pb-0.5 transition-colors group-hover:border-white">
-                See more
+                {w.seeMore}
               </span>
               <ArrowUpRight
                 size={15}
@@ -46,7 +48,7 @@ export default function WorkSection() {
 
         {/* Staggered two-column grid: the second column drops to break the baseline. */}
         <div className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2">
-          {workProjects.map((project, i) => (
+          {t.workProjects.map((project, i) => (
             <article key={project.slug} className={i % 2 === 1 ? 'md:mt-24' : ''}>
               <Link href={`/work/${project.slug}`} className="group block">
                 <div className="relative overflow-hidden rounded-2xl">

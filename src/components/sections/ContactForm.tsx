@@ -2,23 +2,36 @@
 
 import { useMemo, useState } from 'react'
 import Button from '@/components/ui/Button'
-import { company } from '@/config/site'
+import type { UiStrings } from '@/i18n/content/types'
 import {
   emptyContactPayload,
+  invalidFields,
   isContactValid,
-  validateContact,
   type ContactErrors,
+  type ContactField,
   type ContactPayload
 } from '@/lib/contact'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
+type Dict = UiStrings['contactForm']
 
 const fieldClass =
   'w-full border-0 border-b border-line bg-transparent px-0 py-3 text-[0.9375rem] tracking-tight text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-ink'
 
 const labelClass = 'mono-label block'
 
-export default function ContactForm() {
+/** Turns failing field keys into localized messages from the dictionary. */
+function errorsFromFields(fields: ContactField[], dict: Dict): ContactErrors {
+  const errors: ContactErrors = {}
+  for (const field of fields) {
+    if (field in dict.errors) {
+      errors[field] = dict.errors[field as keyof Dict['errors']]
+    }
+  }
+  return errors
+}
+
+export default function ContactForm({ dict, email }: { dict: Dict; email: string }) {
   const [values, setValues] = useState<ContactPayload>(emptyContactPayload)
   const [website, setWebsite] = useState('')
   const [errors, setErrors] = useState<ContactErrors>({})
@@ -30,9 +43,12 @@ export default function ContactForm() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    const nextErrors = validateContact(values)
-    setErrors(nextErrors)
-    if (Object.keys(nextErrors).length > 0) return
+    const failing = invalidFields(values)
+    if (failing.length > 0) {
+      setErrors(errorsFromFields(failing, dict))
+      return
+    }
+    setErrors({})
 
     setStatus('submitting')
     setMessage('')
@@ -46,20 +62,23 @@ export default function ContactForm() {
 
       if (!response.ok) {
         const data = await response.json().catch(() => ({}))
-        if (data.errors) setErrors(data.errors)
-        setStatus('error')
-        setMessage(data.error ?? 'Please check the highlighted fields and try again.')
+        if (Array.isArray(data.fields)) {
+          setErrors(errorsFromFields(data.fields as ContactField[], dict))
+          setStatus('error')
+          setMessage(dict.genericError)
+        } else {
+          setStatus('error')
+          setMessage(dict.networkError.replace('{email}', email))
+        }
         return
       }
 
       setValues(emptyContactPayload)
       setStatus('success')
-      setMessage(
-        `Thank you — your inquiry has been sent. One of the partners will reply within two business days. If it is urgent, email us directly at ${company.email}.`
-      )
+      setMessage(dict.success.replace('{email}', email))
     } catch {
       setStatus('error')
-      setMessage(`We could not reach the server. Please email us directly at ${company.email}.`)
+      setMessage(dict.networkError.replace('{email}', email))
     }
   }
 
@@ -67,14 +86,14 @@ export default function ContactForm() {
     setValues((v) => ({ ...v, [key]: next }))
   }
 
-  const errorFor = (key: keyof ContactPayload) =>
+  const errorFor = (key: ContactField) =>
     errors[key] ? (
       <p id={`${key}-error`} role="alert" className="mt-2 text-[0.75rem] text-danger">
         {errors[key]}
       </p>
     ) : null
 
-  const a11y = (key: keyof ContactPayload) => ({
+  const a11y = (key: ContactField) => ({
     'aria-invalid': errors[key] ? (true as const) : undefined,
     'aria-describedby': errors[key] ? `${key}-error` : undefined
   })
@@ -83,14 +102,14 @@ export default function ContactForm() {
     <form onSubmit={onSubmit} noValidate className="grid gap-7 sm:grid-cols-2">
       <div>
         <label className={labelClass} htmlFor="name">
-          Name
+          {dict.name}
         </label>
         <input
           id="name"
           value={values.name}
           onChange={(e) => setField('name', e.target.value)}
           className={fieldClass}
-          placeholder="Your name"
+          placeholder={dict.namePlaceholder}
           autoComplete="name"
           {...a11y('name')}
         />
@@ -99,7 +118,7 @@ export default function ContactForm() {
 
       <div>
         <label className={labelClass} htmlFor="email">
-          Email
+          {dict.email}
         </label>
         <input
           id="email"
@@ -107,7 +126,7 @@ export default function ContactForm() {
           value={values.email}
           onChange={(e) => setField('email', e.target.value)}
           className={fieldClass}
-          placeholder="name@company.com"
+          placeholder={dict.emailPlaceholder}
           autoComplete="email"
           inputMode="email"
           {...a11y('email')}
@@ -117,14 +136,14 @@ export default function ContactForm() {
 
       <div>
         <label className={labelClass} htmlFor="company">
-          Company
+          {dict.company}
         </label>
         <input
           id="company"
           value={values.company}
           onChange={(e) => setField('company', e.target.value)}
           className={fieldClass}
-          placeholder="Company name"
+          placeholder={dict.companyPlaceholder}
           autoComplete="organization"
           {...a11y('company')}
         />
@@ -133,7 +152,7 @@ export default function ContactForm() {
 
       <div>
         <label className={labelClass} htmlFor="projectType">
-          Project type
+          {dict.projectType}
         </label>
         <select
           id="projectType"
@@ -142,28 +161,26 @@ export default function ContactForm() {
           className={fieldClass}
           {...a11y('projectType')}
         >
-          <option value="">Select a type</option>
-          <option value="Website">Website</option>
-          <option value="Application">Application</option>
-          <option value="AI & Automation">AI &amp; Automation</option>
-          <option value="SaaS">SaaS</option>
-          <option value="Design">Design</option>
-          <option value="Social Media Management">Social Media Management</option>
-          <option value="Integrations">Integrations</option>
+          <option value="">{dict.projectTypeSelect}</option>
+          {dict.projectTypeOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
         </select>
         {errorFor('projectType')}
       </div>
 
       <div>
         <label className={labelClass} htmlFor="estimatedBudget">
-          Estimated budget
+          {dict.estimatedBudget}
         </label>
         <input
           id="estimatedBudget"
           value={values.estimatedBudget}
           onChange={(e) => setField('estimatedBudget', e.target.value)}
           className={fieldClass}
-          placeholder="e.g. $5,000 – $20,000"
+          placeholder={dict.estimatedBudgetPlaceholder}
           {...a11y('estimatedBudget')}
         />
         {errorFor('estimatedBudget')}
@@ -171,27 +188,27 @@ export default function ContactForm() {
 
       <div>
         <label className={labelClass} htmlFor="timeline">
-          Timeline (optional)
+          {dict.timeline}
         </label>
         <input
           id="timeline"
           value={values.timeline}
           onChange={(e) => setField('timeline', e.target.value)}
           className={fieldClass}
-          placeholder="e.g. 6–8 weeks"
+          placeholder={dict.timelinePlaceholder}
         />
       </div>
 
       <div className="sm:col-span-2">
         <label className={labelClass} htmlFor="description">
-          Project description
+          {dict.description}
         </label>
         <textarea
           id="description"
           value={values.description}
           onChange={(e) => setField('description', e.target.value)}
           className={`${fieldClass} min-h-[120px] resize-y`}
-          placeholder="Tell us what you want to create, improve, or automate."
+          placeholder={dict.descriptionPlaceholder}
           {...a11y('description')}
         />
         {errorFor('description')}
@@ -206,9 +223,7 @@ export default function ContactForm() {
             className="mt-0.5 h-4 w-4 shrink-0 accent-[#03b3b1]"
             {...a11y('consent')}
           />
-          <span className="text-[0.875rem] leading-relaxed text-ink-soft">
-            I consent to be contacted about this project inquiry.
-          </span>
+          <span className="text-[0.875rem] leading-relaxed text-ink-soft">{dict.consent}</span>
         </label>
         {errorFor('consent')}
       </div>
@@ -231,9 +246,9 @@ export default function ContactForm() {
           disabled={!canSubmit || status === 'submitting'}
           variant="primary"
           className="w-full sm:w-auto"
-          ariaLabel="Send project inquiry"
+          ariaLabel={dict.submitAria}
         >
-          {status === 'submitting' ? 'Sending…' : 'Send Project Inquiry'}
+          {status === 'submitting' ? dict.submitting : dict.submit}
         </Button>
 
         <p

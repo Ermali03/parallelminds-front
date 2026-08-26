@@ -1,31 +1,34 @@
 import { Check } from 'lucide-react'
+import { getLocale } from 'next-intl/server'
 import Container from '@/components/ui/Container'
 import Button from '@/components/ui/Button'
 import MonoLabel from '@/components/ui/MonoLabel'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { engagementModels } from '@/config/site'
+import { getContent } from '@/i18n/content'
 
-export default function EngagementSection() {
+export default async function EngagementSection() {
+  const locale = await getLocale()
+  const t = getContent(locale)
+  const e = t.ui.engagement
+
   return (
     <section id="engagement" className="border-t border-line py-24 sm:py-32" aria-labelledby="engagement-title">
       <Container>
         <div className="flex items-start justify-between gap-6">
-          <MonoLabel>Working Together</MonoLabel>
-          <MonoLabel className="text-right">Engagement Models</MonoLabel>
+          <MonoLabel>{e.label}</MonoLabel>
+          <MonoLabel className="text-right">{e.models}</MonoLabel>
         </div>
 
         <div className="mt-14 flex flex-col items-center">
           <SectionHeading
             align="center"
-            title={
-              <span id="engagement-title">Work Scaled to Your Needs, Ready When You Are.</span>
-            }
-            description="Three ways to work with us. Pricing is quoted per engagement once scope is clear — we would rather give you a real number than a placeholder one."
+            title={<span id="engagement-title">{e.title}</span>}
+            description={e.description}
           />
         </div>
 
         <div className="mt-16 grid gap-5 lg:grid-cols-3">
-          {engagementModels.map((model) => {
+          {t.engagementModels.map((model) => {
             const featured = Boolean(model.featured)
             return (
               <article
@@ -36,7 +39,7 @@ export default function EngagementSection() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <MonoLabel tone={featured ? 'invert' : 'default'}>
-                    {featured ? 'Most Common' : 'Model'}
+                    {featured ? e.mostCommon : e.model}
                   </MonoLabel>
                   <MonoLabel tone={featured ? 'invert' : 'default'}>{model.slug}</MonoLabel>
                 </div>

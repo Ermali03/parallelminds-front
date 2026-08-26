@@ -1,17 +1,27 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
 import Tag from '@/components/ui/Tag'
 import AbstractTile, { type TileVariant } from '@/components/visuals/AbstractTile'
-import { services } from '@/config/site'
+import type { Service } from '@/types/site'
 
 const variants: TileVariant[] = ['orbit', 'grid', 'signal', 'stack', 'aperture', 'mesh']
 
-export default function ServicesSection() {
+export default function ServicesSection({
+  services,
+  label,
+  intro,
+  srHeading
+}: {
+  services: Service[]
+  label: string
+  intro: string
+  srHeading: string
+}) {
   const [active, setActive] = useState(0)
   const current = services[active]
 
@@ -19,14 +29,12 @@ export default function ServicesSection() {
     <section id="services" className="border-t border-line py-24 sm:py-32" aria-labelledby="services-title">
       <Container>
         <div className="flex items-start justify-between gap-6">
-          <MonoLabel>Our Services</MonoLabel>
-          <p className="mono-label max-w-[34ch] text-right normal-case">
-            We craft brand identities and digital experiences with precision, clarity and restraint.
-          </p>
+          <MonoLabel>{label}</MonoLabel>
+          <p className="mono-label max-w-[34ch] text-right normal-case">{intro}</p>
         </div>
 
         <h2 id="services-title" className="sr-only">
-          Our services
+          {srHeading}
         </h2>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">

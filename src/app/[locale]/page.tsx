@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { setRequestLocale } from 'next-intl/server'
 import AboutSection from '@/components/sections/AboutSection'
 import AiAutomationSection from '@/components/sections/AiAutomationSection'
 import CapabilityStrip from '@/components/sections/CapabilityStrip'
@@ -13,24 +14,37 @@ import WorkSection from '@/components/sections/WorkSection'
 import WhySection from '@/components/sections/WhySection'
 import JsonLd from '@/components/seo/JsonLd'
 import { company } from '@/config/site'
+import { getContent } from '@/i18n/content'
 import { canonical, faqJsonLd } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: `Digital Product Agency for Web, Apps & AI Automation | ${company.shortName}`
-  },
-  description:
-    'ParallelMinds is a digital agency building websites, web and mobile apps, SaaS products, and AI automation. Strategy, design, and engineering in one team — with a written plan and fixed scope before you commit.',
-  alternates: canonical('/')
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const t = getContent(locale)
+  return {
+    title: {
+      absolute: `${t.ui.metadata.homeTitle} | ${company.shortName}`
+    },
+    description: t.ui.metadata.homeDescription,
+    alternates: canonical('/', locale)
+  }
 }
 
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = getContent(locale)
+
   return (
     <>
       <Hero />
       <CapabilityStrip />
       <AboutSection />
-      <ServicesSection />
+      <ServicesSection
+        services={t.services}
+        label={t.ui.services.label}
+        intro={t.ui.services.intro}
+        srHeading={t.ui.services.srHeading}
+      />
       <WorkSection />
       <WhySection />
       <ProcessSection />
@@ -39,7 +53,7 @@ export default function HomePage() {
       <EngagementSection />
       <FaqSection />
       <ContactSection />
-      <JsonLd data={faqJsonLd()} />
+      <JsonLd data={faqJsonLd(t.faqs)} />
     </>
   )
 }

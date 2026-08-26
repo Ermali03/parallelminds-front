@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { setRequestLocale } from 'next-intl/server'
 import PageHeader from '@/components/layout/PageHeader'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
@@ -7,47 +8,46 @@ import WhySection from '@/components/sections/WhySection'
 import ProcessSection from '@/components/sections/ProcessSection'
 import ContactSection from '@/components/sections/ContactSection'
 import JsonLd from '@/components/seo/JsonLd'
-import { company, partners } from '@/config/site'
+import { getContent } from '@/i18n/content'
 import { breadcrumbJsonLd, canonical } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About Our Digital Agency',
-  description:
-    'ParallelMinds is a digital product agency founded by three partners covering strategy, design, and engineering. Based in Ferizaj, Kosovo, working remotely across Europe.',
-  alternates: canonical('/about')
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const p = getContent(locale).ui.pages.about
+  return {
+    title: p.metaTitle,
+    description: p.metaDescription,
+    alternates: canonical('/about', locale)
+  }
 }
 
 const partnerVariants: TileVariant[] = ['orbit', 'aperture', 'grid']
 
-export default function AboutPage() {
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = getContent(locale)
+  const p = t.ui.pages.about
+
   return (
     <>
-      <PageHeader
-        eyebrow="About"
-        meta={company.tagline}
-        title="Built by Three Minds That Believe Better Products Come From Better Collaboration."
-        description="ParallelMinds combines technical experience, creative thinking, and business understanding to build digital products with purpose."
-      />
+      <PageHeader eyebrow={p.eyebrow} meta={p.meta} title={p.title} description={p.description} />
 
       <section className="py-20 sm:py-28" aria-labelledby="founders-title">
         <Container>
           <div className="flex items-start justify-between gap-6">
-            <MonoLabel>The Partners</MonoLabel>
-            <MonoLabel className="text-right">03 Founders</MonoLabel>
+            <MonoLabel>{p.partnersLabel}</MonoLabel>
+            <MonoLabel className="text-right">{p.foundersCount}</MonoLabel>
           </div>
 
           <h2 id="founders-title" className="display mt-10 max-w-[18ch] text-[1.75rem] sm:text-[2.5rem]">
-            Three Partners, Three Ways of Seeing the Same Problem.
+            {p.foundersTitle}
           </h2>
 
-          <p className="mt-6 max-w-[58ch] text-[0.9375rem] leading-relaxed text-ink-soft">
-            ParallelMinds was founded by three partners who each own a discipline end to end. Nothing is handed
-            to a junior after the pitch, and no decision gets made without someone in the room who has to live
-            with the consequences of it.
-          </p>
+          <p className="mt-6 max-w-[58ch] text-[0.9375rem] leading-relaxed text-ink-soft">{p.foundersParagraph}</p>
 
           <ul className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {partners.map((partner, i) => (
+            {t.partners.map((partner, i) => (
               <li key={partner.discipline}>
                 <AbstractTile
                   variant={partnerVariants[i % partnerVariants.length]}
@@ -69,10 +69,13 @@ export default function AboutPage() {
       <ProcessSection />
       <ContactSection />
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'About', path: '/about' }
-        ])}
+        data={breadcrumbJsonLd(
+          [
+            { name: t.nav[0].label, path: '/' },
+            { name: p.eyebrow, path: '/about' }
+          ],
+          locale
+        )}
       />
     </>
   )

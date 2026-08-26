@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import { ReactNode } from 'react'
+import { Link } from '@/i18n/navigation'
 
 type Variant = 'primary' | 'secondary' | 'accent' | 'ghost' | 'invert'
 
@@ -43,6 +43,21 @@ export default function Button({
   const classes = [base, variants[variant], className].filter(Boolean).join(' ')
 
   if (href) {
+    // External links (e.g. a project's live site) bypass locale prefixing.
+    const external = /^https?:\/\//.test(href) || href.startsWith('mailto:')
+    if (external) {
+      return (
+        <a
+          aria-label={ariaLabel}
+          href={href}
+          className={classes}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {children}
+        </a>
+      )
+    }
     return (
       <Link aria-label={ariaLabel} href={href} className={classes}>
         {children}

@@ -1,11 +1,16 @@
+import { getLocale } from 'next-intl/server'
 import Container from '@/components/ui/Container'
 import Button from '@/components/ui/Button'
 import MonoLabel from '@/components/ui/MonoLabel'
 import SectionHeading from '@/components/ui/SectionHeading'
 import AbstractTile from '@/components/visuals/AbstractTile'
-import { automationAreas } from '@/config/site'
+import { getContent } from '@/i18n/content'
 
-export default function AiAutomationSection() {
+export default async function AiAutomationSection() {
+  const locale = await getLocale()
+  const t = getContent(locale)
+  const a = t.ui.automation
+
   return (
     <section className="pb-6" aria-labelledby="automation-title">
       <Container size="wide">
@@ -17,9 +22,9 @@ export default function AiAutomationSection() {
 
           <div className="relative">
             <div className="flex items-start justify-between gap-6">
-              <MonoLabel tone="invert">AI & Automation</MonoLabel>
+              <MonoLabel tone="invert">{a.label}</MonoLabel>
               <MonoLabel tone="invert" className="text-right">
-                Automation
+                {a.automation}
               </MonoLabel>
             </div>
 
@@ -28,23 +33,23 @@ export default function AiAutomationSection() {
                 tone="invert"
                 title={
                   <span id="automation-title">
-                    Less Repetition. <span className="text-white/40">More Momentum.</span>
+                    {a.titleLead} <span className="text-white/40">{a.titleTrail}</span>
                   </span>
                 }
-                description="We build intelligent workflows that connect your tools, reduce manual work, and help your team operate more efficiently."
+                description={a.description}
               />
               <div className="flex flex-wrap items-center gap-3">
                 <Button href="/services/ai-automation" variant="invert">
-                  Explore AI &amp; Automation
+                  {a.exploreBtn}
                 </Button>
                 <Button href="/contact" variant="ghost">
-                  Start a Project
+                  {a.startBtn}
                 </Button>
               </div>
             </div>
 
             <ul className="mt-16 grid gap-px bg-night-line sm:grid-cols-2 lg:grid-cols-4">
-              {automationAreas.map((area) => (
+              {t.automationAreas.map((area) => (
                 <li key={area.title} className="bg-night p-6">
                   <h3 className="text-[1rem] font-medium tracking-[-0.03em]">{area.title}</h3>
                   <p className="mt-2 text-[0.8125rem] leading-relaxed text-white/50">{area.description}</p>
