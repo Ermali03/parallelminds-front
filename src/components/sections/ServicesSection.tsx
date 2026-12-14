@@ -1,11 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
 import Tag from '@/components/ui/Tag'
+import Reveal from '@/components/motion/Reveal'
+import { EASE_OUT } from '@/components/motion/easing'
 import AbstractTile, { type TileVariant } from '@/components/visuals/AbstractTile'
 import type { Service } from '@/types/site'
 
@@ -28,10 +31,10 @@ export default function ServicesSection({
   return (
     <section id="services" className="border-t border-line py-24 sm:py-32" aria-labelledby="services-title">
       <Container>
-        <div className="flex items-start justify-between gap-6">
+        <Reveal className="flex items-start justify-between gap-6">
           <MonoLabel>{label}</MonoLabel>
           <p className="mono-label max-w-[34ch] text-right normal-case">{intro}</p>
-        </div>
+        </Reveal>
 
         <h2 id="services-title" className="sr-only">
           {srHeading}
@@ -43,7 +46,7 @@ export default function ServicesSection({
             {services.map((service, i) => {
               const isActive = i === active
               return (
-                <li key={service.slug} className="border-b border-line">
+                <Reveal as="li" key={service.slug} delay={i * 0.05} className="border-b border-line">
                   <Link
                     href={`/services/${service.slug}`}
                     onMouseEnter={() => setActive(i)}
@@ -66,13 +69,19 @@ export default function ServicesSection({
                     </span>
                     <span className="mono-label shrink-0">{String(i + 1).padStart(3, '0')}</span>
                   </Link>
-                </li>
+                </Reveal>
               )
             })}
           </ul>
 
-          {/* Preview panel for the focused service */}
-          <div>
+          {/* Preview panel for the focused service; re-keyed so each switch eases in. */}
+          <motion.div
+            key={current.slug}
+            data-motion=""
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+          >
             <div className="grid grid-cols-2 gap-3">
               <AbstractTile variant={variants[active % variants.length]} className="aspect-[4/5] rounded-xl" />
               <AbstractTile
@@ -88,7 +97,7 @@ export default function ServicesSection({
                 <Tag key={bullet}>{bullet}</Tag>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </Container>
     </section>

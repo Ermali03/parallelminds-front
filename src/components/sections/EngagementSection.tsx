@@ -4,6 +4,7 @@ import Container from '@/components/ui/Container'
 import Button from '@/components/ui/Button'
 import MonoLabel from '@/components/ui/MonoLabel'
 import SectionHeading from '@/components/ui/SectionHeading'
+import Reveal from '@/components/motion/Reveal'
 import { getContent } from '@/i18n/content'
 
 export default async function EngagementSection() {
@@ -14,27 +15,31 @@ export default async function EngagementSection() {
   return (
     <section id="engagement" className="border-t border-line py-24 sm:py-32" aria-labelledby="engagement-title">
       <Container>
-        <div className="flex items-start justify-between gap-6">
+        <Reveal className="flex items-start justify-between gap-6">
           <MonoLabel>{e.label}</MonoLabel>
           <MonoLabel className="text-right">{e.models}</MonoLabel>
-        </div>
+        </Reveal>
 
-        <div className="mt-14 flex flex-col items-center">
+        <Reveal className="mt-14 flex flex-col items-center">
           <SectionHeading
             align="center"
             title={<span id="engagement-title">{e.title}</span>}
             description={e.description}
           />
-        </div>
+        </Reveal>
 
         <div className="mt-16 grid gap-5 lg:grid-cols-3">
-          {t.engagementModels.map((model) => {
+          {t.engagementModels.map((model, i) => {
             const featured = Boolean(model.featured)
             return (
-              <article
+              <Reveal
+                as="article"
                 key={model.slug}
-                className={`flex flex-col rounded-2xl border p-7 ${
-                  featured ? 'border-night bg-night text-white' : 'border-line bg-card'
+                delay={i * 0.1}
+                className={`flex flex-col rounded-2xl border p-7 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
+                  featured
+                    ? 'border-night bg-night text-white hover:shadow-[0_30px_60px_-30px_rgba(3,179,177,0.45)]'
+                    : 'border-line bg-card hover:shadow-[0_30px_60px_-34px_rgba(11,11,11,0.35)]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
@@ -78,7 +83,7 @@ export default async function EngagementSection() {
                 >
                   {model.cta.label}
                 </Button>
-              </article>
+              </Reveal>
             )
           })}
         </div>

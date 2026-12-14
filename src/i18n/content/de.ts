@@ -183,6 +183,42 @@ const de: SiteContent = {
       ]
     },
     {
+      slug: 'klinika-ime',
+      title: 'Klinika IME',
+      industry: 'Gesundheit · Gefäßchirurgie & Pädiatrie',
+      description:
+        'Eine Website für eine Klinik in Prishtina mit zwei Fachbereichen, Gefäßchirurgie und Kinderheilkunde. Jede Behandlung hat ihre eigene Seite, und die Klinik ist auf dem Handy nur einen Fingertipp entfernt.',
+      services: ['Webdesign', 'Webentwicklung', 'Informationsarchitektur', 'Inhaltsstruktur'],
+      stack: ['Next.js', 'React', 'TypeScript', 'Vercel'],
+      label: 'Kundenprojekt',
+      concept: false,
+      year: '2026',
+      url: 'https://www.klinikaime-ks.com',
+      overview: [
+        'Klinika IME ist eine Privatklinik in Prishtina, die zwei sehr unterschiedliche Dinge macht: Gefäßchirurgie für Venen und Arterien und Kinderheilkunde. Dieselbe Website muss also für jemanden funktionieren, der sich Sorgen um die Venen in seinen Beinen macht, und für Eltern mit einem kranken Kind — und keiner von beiden soll sich durch die Seiten des anderen wühlen müssen.',
+        'Deshalb folgt die Struktur dieser Trennung. Die Gefäßchirurgie teilt sich in Venen und Arterien, und jede der fünfzehn Behandlungen, von der Laser- und Radiofrequenzablation über das Stenting der Halsschlagader bis zu den Impfungen für Kinder, hat eine eigene Seite, die erklärt, worum es geht und wann sie empfohlen wird. Die Seiten der Fachbereiche beantworten, was Menschen vor dem ersten Besuch wissen wollen: wann man zum Facharzt sollte, wie die Untersuchung abläuft und was beim Beratungsgespräch passiert.',
+        'Die gesamte Website ist auf Albanisch, der Sprache, in der ihre Patientinnen und Patienten suchen. Auf dem Handy sind ein Anruf, eine E-Mail oder die Wegbeschreibung jeweils nur einen Fingertipp entfernt. Technisch ist es ein schlanker Next.js-Build auf Vercel ohne CMS, das gepflegt werden müsste: Behandlungen, Team und Öffnungszeiten liegen in typisierten Datendateien, sodass eine neue Behandlung eine kleine, leicht prüfbare Änderung ist.'
+      ]
+    },
+    {
+      slug: 'krt-gutachten',
+      title: 'KRT Gutachten',
+      industry: 'Automobil · Kfz-Gutachten',
+      description:
+        'Ein Neubau für einen unabhängigen Kfz-Gutachter in Ulm und Hamm. Autofahrer buchen in wenigen Schritten eine Besichtigung vor Ort, und KRT ruft zur Bestätigung zurück.',
+      services: ['Webdesign', 'Webentwicklung', 'Buchungsstrecke', 'Lokales SEO'],
+      stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'WhatsApp Cloud API', 'Google Places API', 'Vercel'],
+      label: 'Kundenprojekt',
+      concept: false,
+      year: '2026',
+      url: 'https://www.krt-gutachten.de',
+      overview: [
+        'KRT ist ein unabhängiger Kfz-Gutachter mit Standorten in Ulm und Hamm. Nach einem Unfall kommt KRT zum Fahrzeug, ob es zu Hause steht, am Arbeitsplatz oder schon in der Werkstatt, und erstellt das Gutachten, das für die Schadensregulierung gebraucht wird. Wir haben die alte WordPress-Seite durch eine ersetzt, die für eine einzige Aufgabe gebaut ist: Wer gerade einen Unfall hatte, soll ohne Umwege zu einem gebuchten Besichtigungstermin kommen.',
+        'Die Buchung beginnt mit einer Frage: Haben Sie den Unfall verursacht? Wenn ja, entscheidet die eigene Versicherung über die Begutachtung — die Website erklärt das und hört dort auf, statt eine Anfrage aufzunehmen, die KRT nicht annehmen kann. Alle anderen wählen einen Tag und ein Zeitfenster und geben an, wo das Fahrzeug steht. Die Anfrage geht direkt an KRT, mit einer Benachrichtigung per WhatsApp auf das Handy des Inhabers, und KRT ruft zur Bestätigung zurück.',
+        'Die meisten suchen einen Gutachter in ihrem eigenen Ort. Deshalb gibt es eine Seite für jede der sieben Leistungen, je eine Landingpage für Ulm und Hamm und Seiten für die Orte in der Umgebung, jede mit eigenem Text statt einer Kopie mit ausgetauschtem Ortsnamen. Google-Bewertungen kommen aus dem eigenen Profil, ein Consent-Banner lässt Analytics und Karten ausgeschaltet, bis Besucher zustimmen, und strukturierte Daten geben Suchmaschinen, auch der KI-Suche, die Fakten zum Zitieren.'
+      ]
+    },
+    {
       slug: 'concept-project-aurora',
       title: 'Aurora Platform',
       industry: 'Business-SaaS',
@@ -649,6 +685,11 @@ const de: SiteContent = {
       services: 'Leistungen',
       technology: 'Technologie',
       visitSite: 'Zur Live-Website',
+      screenshots: {
+        home: 'Die Startseite von {title} auf dem Desktop',
+        mobile: 'Die Startseite von {title} auf dem Handy',
+        inner: 'Eine Unterseite der Website von {title}'
+      },
       startSimilar: 'Ähnliches Projekt starten',
       nextProject: 'Nächstes Projekt',
       serviceEyebrow: 'Leistung'

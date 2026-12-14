@@ -7,6 +7,7 @@ import { setRequestLocale } from 'next-intl/server'
 import '@/app/globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import MotionRoot from '@/components/motion/MotionRoot'
 import JsonLd from '@/components/seo/JsonLd'
 import { company } from '@/config/site'
 import { routing, type Locale } from '@/i18n/routing'
@@ -98,19 +99,27 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
   const t = getContent(locale)
 
+  // `data-scroll-behavior` tells Next.js to jump, not glide, to the top on route
+  // changes; in-page anchor links keep the smooth scroll.
   return (
-    <html lang={locale} className={`${interTight.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      className={`${interTight.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="bg-paper text-ink antialiased">
         <NextIntlClientProvider messages={{}}>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-sm focus:text-white"
-          >
-            {t.ui.skipToContent}
-          </a>
-          <Navbar nav={t.nav} cta={t.ui.nav.cta} switcherLabel={t.ui.languageSwitcher.label} />
-          <main id="main">{children}</main>
-          <Footer />
+          <MotionRoot>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-sm focus:text-white"
+            >
+              {t.ui.skipToContent}
+            </a>
+            <Navbar nav={t.nav} cta={t.ui.nav.cta} switcherLabel={t.ui.languageSwitcher.label} />
+            <main id="main">{children}</main>
+            <Footer />
+          </MotionRoot>
         </NextIntlClientProvider>
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
       </body>

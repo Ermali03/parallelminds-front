@@ -36,8 +36,10 @@
   }
 }
 
+/* Anchor targets land below the sticky header (its height: 4.5rem). */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -81,6 +83,27 @@ body {
 
   .mono-label-invert {
     color: rgba(255, 255, 255, 0.45);
+  }
+
+  /* Night stage behind project screenshots: graphite falloff with a teal glow. */
+  .surface-stage {
+    position: relative;
+    background:
+      radial-gradient(80% 70% at 85% 110%, rgba(3, 179, 177, 0.26), transparent 60%),
+      radial-gradient(120% 120% at 20% 0%, #2a2a2a 0%, #0d0d0d 60%);
+  }
+}
+
+/* Scroll-driven motion settles into its final state for visitors who ask for
+   reduced motion, and for browsers that never run the scripts behind it. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  [data-motion] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-motion-draw] path {
+    stroke-dasharray: none !important;
   }
 }
 

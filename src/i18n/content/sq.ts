@@ -183,6 +183,42 @@ const sq: SiteContent = {
       ]
     },
     {
+      slug: 'klinika-ime',
+      title: 'Klinika IME',
+      industry: 'Shëndetësi · Kirurgji Vaskulare & Pediatri',
+      description:
+        'Një faqe për një klinikë në Prishtinë me dy specialitete, kirurgji vaskulare dhe pediatri. Çdo trajtim ka faqen e vet, dhe klinika është vetëm një prekje larg në telefon.',
+      services: ['Dizajn web', 'Zhvillim web', 'Arkitekturë informacioni', 'Strukturë përmbajtjeje'],
+      stack: ['Next.js', 'React', 'TypeScript', 'Vercel'],
+      label: 'Projekt Klienti',
+      concept: false,
+      year: '2026',
+      url: 'https://www.klinikaime-ks.com',
+      overview: [
+        'Klinika IME është një klinikë private në Prishtinë që merret me dy gjëra shumë të ndryshme: kirurgji vaskulare, për venat dhe arteriet, dhe pediatri. E njëjta faqe duhet të funksionojë si për dikë që shqetësohet për venat e këmbëve, ashtu edhe për një prind me fëmijë të sëmurë, dhe asnjëri prej tyre nuk duhet të gërmojë nëpër faqet e tjetrit.',
+        'Ndaj struktura e ndjek këtë ndarje. Kirurgjia vaskulare ndahet në vena dhe arterie, dhe secili nga pesëmbëdhjetë trajtimet, nga ablacioni me laser dhe me radiofrekuencë te stentimi i arteries karotide dhe vaksinimet e fëmijëve, ka faqen e vet që shpjegon çfarë është dhe kur rekomandohet. Faqet e specialiteteve u përgjigjen pyetjeve që njerëzit kanë para vizitës së parë: kur duhet parë një specialist, si zhvillohet ekzaminimi dhe çfarë ndodh gjatë konsultës.',
+        'E gjithë faqja është në shqip, gjuha në të cilën kërkojnë pacientët e saj. Në telefon, thirrja e klinikës, dërgimi i një emaili ose udhëzimet për të arritur atje janë vetëm një prekje larg. Është një ndërtim i thjeshtë me Next.js në Vercel, pa CMS që duhet mirëmbajtur: trajtimet, ekipi dhe orari ruhen në skedarë të dhënash të tipizuar, kështu që shtimi i një procedure është një ndryshim i vogël dhe i lehtë për t’u kontrolluar.'
+      ]
+    },
+    {
+      slug: 'krt-gutachten',
+      title: 'KRT Gutachten',
+      industry: 'Automjete · Ekspertizë Dëmesh',
+      description:
+        'Një rindërtim për një ekspert të pavarur të dëmeve të automjeteve në Ulm dhe Hamm. Shoferët rezervojnë me pak hapa një kontroll në vend, dhe KRT i telefonon për ta konfirmuar.',
+      services: ['Dizajn web', 'Zhvillim web', 'Rrjedhë rezervimi', 'SEO lokale'],
+      stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'WhatsApp Cloud API', 'Google Places API', 'Vercel'],
+      label: 'Projekt Klienti',
+      concept: false,
+      year: '2026',
+      url: 'https://www.krt-gutachten.de',
+      overview: [
+        'KRT është një ekspert i pavarur për dëmet e automjeteve, një Kfz-Gutachter, që punon nga Ulm dhe Hamm në Gjermani. Pas një aksidenti ata vijnë te makina, qoftë në shtëpi, në punë apo tashmë në servis, dhe përpilojnë raportin që i duhet kërkesës për dëmshpërblim. Faqen e tyre të vjetër në WordPress e zëvendësuam me një faqe të ndërtuar rreth një detyre të vetme: ta çojë shoferin që sapo ka pasur aksident deri te një kontroll i rezervuar.',
+        'Rezervimi fillon me një pyetje: a e shkaktuat ju aksidentin? Nëse po, për vlerësimin vendos sigurimi juaj, ndaj faqja e shpjegon këtë dhe ndalet aty, në vend që të mbledhë një kërkesë që KRT nuk mund ta pranojë. Të gjithë të tjerët zgjedhin një ditë dhe një interval kohor dhe tregojnë ku ndodhet automjeti. Kërkesa shkon drejt te KRT, me një njoftim përmes WhatsApp në telefonin e pronarit, dhe ata telefonojnë për ta konfirmuar.',
+        'Shumica e njerëzve kërkojnë një ekspert në qytetin e tyre, ndaj ka një faqe për secilin nga shtatë shërbimet, nga një faqe për Ulm dhe për Hamm, dhe faqe për qytetet përreth, secila me tekstin e vet e jo një kopje me emrin e ndërruar. Vlerësimet në Google vijnë nga profili i tyre, një banner pëlqimi i mban analitikën dhe hartat të fikura derisa vizitori të pajtohet, dhe të dhënat e strukturuara u japin motorëve të kërkimit, përfshirë kërkimin me AI, faktet për t’i cituar.'
+      ]
+    },
+    {
       slug: 'concept-project-aurora',
       title: 'Aurora Platform',
       industry: 'SaaS Biznesi',
@@ -648,6 +684,11 @@ const sq: SiteContent = {
       services: 'Shërbimet',
       technology: 'Teknologjia',
       visitSite: 'Vizito faqen live',
+      screenshots: {
+        home: 'Faqja kryesore e {title} në desktop',
+        mobile: 'Faqja kryesore e {title} në telefon',
+        inner: 'Një faqe e brendshme e {title}'
+      },
       startSimilar: 'Fillo një projekt të ngjashëm',
       nextProject: 'Projekti tjetër',
       serviceEyebrow: 'Shërbim'

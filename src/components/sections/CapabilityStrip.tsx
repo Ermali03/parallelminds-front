@@ -21,7 +21,7 @@ export default async function CapabilityStrip() {
           WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)'
         }}
       >
-        <ul className="flex w-max animate-marquee items-center gap-14 pr-14">
+        <ul className="flex w-max animate-marquee items-center gap-14 pr-14 hover:[animation-play-state:paused]">
           {track.map((item, i) => (
             <li
               key={`${item}-${i}`}

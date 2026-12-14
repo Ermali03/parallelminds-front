@@ -3,6 +3,7 @@ import { getLocale } from 'next-intl/server'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
 import SectionHeading from '@/components/ui/SectionHeading'
+import Reveal from '@/components/motion/Reveal'
 import ContactForm from '@/components/sections/ContactForm'
 import { company } from '@/config/site'
 import { getContent } from '@/i18n/content'
@@ -24,13 +25,13 @@ export default async function ContactSection({ showHeading = true }: { showHeadi
       aria-label={showHeading ? undefined : c.projectInquiry}
     >
       <Container>
-        <div className="flex items-start justify-between gap-6">
+        <Reveal className="flex items-start justify-between gap-6">
           <MonoLabel>{showHeading ? c.contact : c.projectInquiry}</MonoLabel>
           <MonoLabel className="text-right">{t.company.hours}</MonoLabel>
-        </div>
+        </Reveal>
 
         <div className="mt-14 grid gap-14 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-20">
-          <div>
+          <Reveal>
             {showHeading ? (
               <SectionHeading
                 title={<span id="contact-title">{c.title}</span>}
@@ -74,9 +75,11 @@ export default async function ContactSection({ showHeading = true }: { showHeadi
                 ))}
               </ul>
             </div>
-          </div>
+          </Reveal>
 
-          <ContactForm dict={t.ui.contactForm} email={company.email} />
+          <Reveal delay={0.12}>
+            <ContactForm dict={t.ui.contactForm} email={company.email} />
+          </Reveal>
         </div>
       </Container>
     </section>

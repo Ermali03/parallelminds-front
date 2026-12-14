@@ -3,14 +3,16 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { workProjects } from '@/config/site'
+import { projectScreenshots, workProjects } from '@/config/site'
 import { getContent } from '@/i18n/content'
 import Container from '@/components/ui/Container'
 import Button from '@/components/ui/Button'
 import MonoLabel from '@/components/ui/MonoLabel'
 import Tag from '@/components/ui/Tag'
 import PageHeader from '@/components/layout/PageHeader'
+import Reveal from '@/components/motion/Reveal'
 import AbstractTile, { type TileVariant } from '@/components/visuals/AbstractTile'
+import { BrowserFrame, PhoneFrame } from '@/components/visuals/DeviceFrames'
 import ContactSection from '@/components/sections/ContactSection'
 import JsonLd from '@/components/seo/JsonLd'
 import { breadcrumbJsonLd, canonical } from '@/lib/seo'
@@ -47,6 +49,8 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
 
   const project = t.workProjects[index]
   const next = t.workProjects[(index + 1) % t.workProjects.length]
+  const screenshots = projectScreenshots[project.slug]
+  const shotAlt = (template: string) => template.replace('{title}', project.title)
 
   return (
     <>
@@ -60,7 +64,20 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
       <section className="py-16 sm:py-20">
         <Container>
           <figure className="overflow-hidden rounded-2xl">
-            <AbstractTile variant={variants[index % variants.length]} className="aspect-[16/9] w-full" />
+            {screenshots && project.url ? (
+              <div className="surface-stage px-[6%] pt-[6%]">
+                <BrowserFrame
+                  src={screenshots.home}
+                  alt={shotAlt(d.screenshots.home)}
+                  url={project.url}
+                  preload
+                  sizes="(min-width: 1240px) 1040px, 88vw"
+                  className="rounded-b-none"
+                />
+              </div>
+            ) : (
+              <AbstractTile variant={variants[index % variants.length]} className="aspect-[16/9] w-full" />
+            )}
           </figure>
 
           <div className="mt-16 grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-20">
@@ -85,14 +102,38 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
               )}
 
               <div className="mt-10 grid gap-3 sm:grid-cols-2">
-                <AbstractTile
-                  variant={variants[(index + 1) % variants.length]}
-                  className="aspect-[4/3] rounded-xl"
-                />
-                <AbstractTile
-                  variant={variants[(index + 2) % variants.length]}
-                  className="aspect-[4/3] rounded-xl"
-                />
+                {screenshots && project.url ? (
+                  <>
+                    <Reveal className="surface-stage aspect-[4/3] overflow-hidden rounded-xl">
+                      <BrowserFrame
+                        src={screenshots.inner}
+                        alt={shotAlt(d.screenshots.inner)}
+                        url={project.url}
+                        sizes="(min-width: 1024px) 320px, (min-width: 640px) 40vw, 84vw"
+                        className="absolute inset-x-[8%] top-[14%]"
+                      />
+                    </Reveal>
+                    <Reveal delay={0.1} className="surface-stage aspect-[4/3] overflow-hidden rounded-xl">
+                      <PhoneFrame
+                        src={screenshots.mobile}
+                        alt={shotAlt(d.screenshots.mobile)}
+                        sizes="(min-width: 640px) 160px, 40vw"
+                        className="absolute left-1/2 top-[12%] w-[42%] -translate-x-1/2"
+                      />
+                    </Reveal>
+                  </>
+                ) : (
+                  <>
+                    <AbstractTile
+                      variant={variants[(index + 1) % variants.length]}
+                      className="aspect-[4/3] rounded-xl"
+                    />
+                    <AbstractTile
+                      variant={variants[(index + 2) % variants.length]}
+                      className="aspect-[4/3] rounded-xl"
+                    />
+                  </>
+                )}
               </div>
             </div>
 
