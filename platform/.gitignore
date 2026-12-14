@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files: values live in Vercel (Project → Settings → Environment Variables)
+.env*
+
+# vercel
+.vercel
+
+# local agent notes written by `next dev`
+AGENTS.md
+CLAUDE.md
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
+/coverage
