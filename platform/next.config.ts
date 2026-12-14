@@ -34,7 +34,20 @@ const securityHeaders = [
   { key: "X-Robots-Tag", value: "noindex, nofollow" },
 ];
 
+/**
+ * The platform is served at www.parallelminds.de/tre-g-jat: the website forwards that path here
+ * (rewrites in the repository root's next.config.mjs), so every page and asset lives under it.
+ */
+const BASE_PATH = "/tre-g-jat";
+
+/** Hosts that put this app in front of people. Server actions only accept requests from them. */
+const PUBLIC_HOSTS = ["www.parallelminds.de", "parallelminds.de", ...(isDev ? ["localhost:3000"] : [])];
+
 const nextConfig: NextConfig = {
+  basePath: BASE_PATH,
+  experimental: {
+    serverActions: { allowedOrigins: PUBLIC_HOSTS },
+  },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
