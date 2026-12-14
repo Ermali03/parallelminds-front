@@ -39,6 +39,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   turbopack: {
+    // The app is self-contained inside the website's repository. Pin the root here so a Git build,
+    // which checks out the whole repository, never picks up the website's lockfile or PostCSS config.
+    root: __dirname,
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
