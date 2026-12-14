@@ -21,11 +21,22 @@ function connect() {
   });
 }
 
-const globalForDb = globalThis as unknown as { sql?: ReturnType<typeof connect> };
+type Pool = ReturnType<typeof connect>;
+const globalForDb = globalThis as unknown as { pool?: Pool };
 
-export const sql = globalForDb.sql ?? connect();
+/**
+ * The pool is opened on first use, not on import: `next build` loads every route without running
+ * queries, so builds (and preview deployments without a database) never need DATABASE_URL.
+ */
+export const sql = new Proxy((() => {}) as unknown as Pool, {
+  apply: (_target, thisArg, args) => Reflect.apply(pool(), thisArg, args),
+  get: (_target, key) => Reflect.get(pool(), key),
+});
 
-if (process.env.NODE_ENV !== "production") globalForDb.sql = sql;
+function pool() {
+  globalForDb.pool ??= connect();
+  return globalForDb.pool;
+}
 
 type Types = typeof sql extends postgres.Sql<infer T> ? T : never;
 
