@@ -200,6 +200,8 @@ export type UiStrings = {
     services: string
     technology: string
     visitSite: string
+    /** Screenshot alt text; `{title}` is replaced with the project name. */
+    screenshots: { home: string; mobile: string; inner: string }
     startSimilar: string
     nextProject: string
     serviceEyebrow: string

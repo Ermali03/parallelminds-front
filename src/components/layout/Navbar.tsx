@@ -7,6 +7,7 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { company } from '@/config/site'
 import type { NavItem } from '@/types/site'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+import ScrollProgress from '@/components/motion/ScrollProgress'
 
 const CTA_HREF = '/contact'
 
@@ -125,6 +126,8 @@ export default function Navbar({
           </nav>
         </div>
       ) : null}
+
+      <ScrollProgress />
     </header>
   )
 }

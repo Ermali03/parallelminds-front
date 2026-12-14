@@ -323,6 +323,11 @@ const en: SiteContent = {
       services: 'Services',
       technology: 'Technology',
       visitSite: 'Visit the live site',
+      screenshots: {
+        home: 'The {title} homepage on a desktop screen',
+        mobile: 'The {title} homepage on a phone',
+        inner: 'An inner page of the {title} site'
+      },
       startSimilar: 'Start a similar project',
       nextProject: 'Next project',
       serviceEyebrow: 'Service'

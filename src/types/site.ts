@@ -22,6 +22,9 @@ export type WorkProject = {
   overview?: string[]
 }
 
+/** Screenshots of a delivered project's live site: desktop and phone homepage, plus one inner page. */
+export type ProjectScreenshots = { home: string; mobile: string; inner: string }
+
 export type Partner = {
   discipline: string
   focus: string

@@ -3,8 +3,13 @@ import { getLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import Container from '@/components/ui/Container'
 import MonoLabel from '@/components/ui/MonoLabel'
-import AbstractTile from '@/components/visuals/AbstractTile'
+import HeroLines from '@/components/motion/HeroLines'
+import { HeroExit, HeroStage } from '@/components/motion/HeroStage'
+import Reveal from '@/components/motion/Reveal'
+import AbstractTile, { type TileVariant } from '@/components/visuals/AbstractTile'
 import { getContent } from '@/i18n/content'
+
+const tiles: TileVariant[] = ['orbit', 'stack', 'signal']
 
 export default async function Hero() {
   const locale = await getLocale()
@@ -14,28 +19,13 @@ export default async function Hero() {
   return (
     <section className="pt-2 pb-6" aria-labelledby="hero-title">
       <Container size="wide">
-        <div className="relative overflow-hidden rounded-[28px] bg-night text-white">
+        <HeroStage className="relative overflow-hidden rounded-[28px] bg-night text-white">
           {/* Ambient backdrop — kept low contrast so type stays the subject. */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_75%_-10%,rgba(255,255,255,0.14),transparent_60%),radial-gradient(60%_50%_at_10%_110%,rgba(3,179,177,0.16),transparent_65%)]"
           />
-          <svg
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]"
-            preserveAspectRatio="none"
-            viewBox="0 0 1200 700"
-          >
-            {Array.from({ length: 14 }).map((_, i) => (
-              <path
-                key={i}
-                d={`M${-200 + i * 110} 700 C ${200 + i * 70} ${420 - i * 18}, ${560 + i * 40} ${300 - i * 12}, 1400 ${80 + i * 26}`}
-                fill="none"
-                stroke="rgba(255,255,255,0.5)"
-                strokeWidth="0.75"
-              />
-            ))}
-          </svg>
+          <HeroLines />
 
           <div className="relative flex min-h-[600px] flex-col justify-between gap-14 p-6 sm:p-9 lg:min-h-[720px] lg:p-12">
             {/* Top rail */}
@@ -52,8 +42,9 @@ export default async function Hero() {
               </MonoLabel>
             </div>
 
-            {/* Headline */}
-            <div>
+            {/* Headline — painted on first load (it is the LCP element); it only
+                drifts once the page scrolls past the hero. */}
+            <HeroExit>
               {/* The measure lives on the heading itself — `ch` resolves against
                   the element's own font-size, not the wrapper's. */}
               <h1
@@ -62,7 +53,7 @@ export default async function Hero() {
               >
                 {h.title}
               </h1>
-            </div>
+            </HeroExit>
 
             {/* Bottom rail */}
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
@@ -73,26 +64,30 @@ export default async function Hero() {
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[520px]">
-                <AbstractTile variant="orbit" className="aspect-square rounded-xl" />
-                <AbstractTile variant="stack" className="aspect-square rounded-xl" />
-                <AbstractTile variant="signal" className="aspect-square rounded-xl" />
-                <Link
-                  href="/contact"
-                  className="group flex aspect-square flex-col justify-between rounded-xl bg-accent p-4 text-ink transition-colors hover:bg-white"
-                >
-                  <ArrowUpRight
-                    size={22}
-                    aria-hidden="true"
-                    className="self-end transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                  <span className="font-mono text-[0.625rem] font-medium uppercase leading-tight tracking-[0.14em]">
-                    {h.collaborate}
-                  </span>
-                </Link>
+                {tiles.map((variant, i) => (
+                  <Reveal key={variant} delay={0.2 + i * 0.08}>
+                    <AbstractTile variant={variant} className="aspect-square rounded-xl" />
+                  </Reveal>
+                ))}
+                <Reveal delay={0.2 + tiles.length * 0.08}>
+                  <Link
+                    href="/contact"
+                    className="group flex aspect-square flex-col justify-between rounded-xl bg-accent p-4 text-ink transition-colors hover:bg-white"
+                  >
+                    <ArrowUpRight
+                      size={22}
+                      aria-hidden="true"
+                      className="self-end transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                    <span className="font-mono text-[0.625rem] font-medium uppercase leading-tight tracking-[0.14em]">
+                      {h.collaborate}
+                    </span>
+                  </Link>
+                </Reveal>
               </div>
             </div>
           </div>
-        </div>
+        </HeroStage>
       </Container>
     </section>
   )

@@ -7,6 +7,7 @@ import type {
   NavItem,
   Partner,
   ProcessStage,
+  ProjectScreenshots,
   Service,
   TechnologyGroup,
   WorkProject
@@ -222,6 +223,42 @@ export const workProjects: WorkProject[] = [
     ]
   },
   {
+    slug: 'klinika-ime',
+    title: 'Klinika IME',
+    industry: 'Healthcare · Vascular & Paediatrics',
+    description:
+      'A site for a clinic in Prishtina with two specialties, vascular surgery and paediatrics. Every treatment has its own page, and the clinic is a single tap away on a phone.',
+    services: ['Web design', 'Web development', 'Information architecture', 'Content structure'],
+    stack: ['Next.js', 'React', 'TypeScript', 'Vercel'],
+    label: 'Client Project',
+    concept: false,
+    year: '2026',
+    url: 'https://www.klinikaime-ks.com',
+    overview: [
+      'Klinika IME is a private clinic in Prishtina that does two very different things: vascular surgery, for veins and arteries, and paediatrics. The same site has to work for someone worried about the veins in their legs and for a parent with a sick child, and neither of them should have to dig through the other’s pages.',
+      'So the structure follows that split. Vascular surgery divides into veins and arteries, and each of the fifteen treatments, from laser and radiofrequency ablation to carotid stenting and childhood vaccinations, has its own page explaining what it is and when it is recommended. The specialty pages answer what people want to know before a first visit: when to see a specialist, how the examination works, and what happens at the consultation.',
+      'The whole site is in Albanian, the language its patients search in. On a phone, calling the clinic, sending an email, or getting directions is a single tap. It is a lean Next.js build on Vercel with no CMS to keep patched: treatments, the team, and opening hours live in typed data files, so adding a procedure is a small change that is easy to review.'
+    ]
+  },
+  {
+    slug: 'krt-gutachten',
+    title: 'KRT Gutachten',
+    industry: 'Automotive · Vehicle Assessment',
+    description:
+      'A rebuild for an independent vehicle damage assessor in Ulm and Hamm. Drivers book an on-site inspection in a few steps, and KRT calls them back to confirm.',
+    services: ['Web design', 'Web development', 'Booking flow', 'Local SEO'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'WhatsApp Cloud API', 'Google Places API', 'Vercel'],
+    label: 'Client Project',
+    concept: false,
+    year: '2026',
+    url: 'https://www.krt-gutachten.de',
+    overview: [
+      'KRT is an independent vehicle damage assessor, a Kfz-Gutachter, working out of Ulm and Hamm in Germany. After an accident they come to the car, whether it is at home, at work, or already at the garage, and write the report the claim needs. We replaced their old WordPress site with one built around a single job: getting a driver who has just had an accident to a booked inspection.',
+      'Booking opens with one question: did you cause the accident? If you did, your own insurer decides on the assessment, so the site explains that and stops, instead of collecting a request KRT cannot take. Everyone else picks a day and a time window and says where the vehicle is. The request goes straight to KRT, with an alert sent to the owner’s phone over WhatsApp, and they call back to confirm.',
+      'Most people look for an assessor in their own town, so there is a page for each of the seven services, a landing page each for Ulm and Hamm, and pages for the towns around them, each with its own text rather than a copy with the name swapped. Google reviews come in from their profile, a consent banner keeps analytics and maps switched off until the visitor agrees, and structured data gives search engines, AI search included, the facts to cite.'
+    ]
+  },
+  {
     slug: 'concept-project-aurora',
     title: 'Aurora Platform',
     industry: 'Business SaaS',
@@ -286,6 +323,23 @@ export const workProjects: WorkProject[] = [
     ]
   }
 ]
+
+const screenshotsOf = (slug: string): ProjectScreenshots => ({
+  home: `/work/${slug}/home.webp`,
+  mobile: `/work/${slug}/mobile.webp`,
+  inner: `/work/${slug}/inner.webp`
+})
+
+/*
+ * Screenshots of the live sites, keyed by project slug and shared by every
+ * locale. The login-gated Lirimi dashboard and the concepts have none, so they
+ * keep the abstract artwork.
+ */
+export const projectScreenshots: Partial<Record<string, ProjectScreenshots>> = {
+  'ludent-clinic': screenshotsOf('ludent-clinic'),
+  'klinika-ime': screenshotsOf('klinika-ime'),
+  'krt-gutachten': screenshotsOf('krt-gutachten')
+}
 
 export const processStages: ProcessStage[] = [
   { title: 'Discover', description: 'Understand the business, audience, challenges, and goals.' },
