@@ -622,7 +622,7 @@ const de: SiteContent = {
           },
           {
             heading: 'Cookies und Analytics',
-            body: 'Diese Website nutzt keine Werbe-Cookies und kein seitenübergreifendes Tracking. Sollten wir datenschutzfreundliche Analytics einführen, um zu verstehen, welche Seiten nützlich sind, beschränkt sich das auf aggregierte, nicht identifizierende Nutzungsdaten, und diese Seite wird vorher aktualisiert.'
+            body: 'Diese Website nutzt keine Werbe-Cookies und kein seitenübergreifendes Tracking. Um zu verstehen, welche Seiten nützlich sind, zählen wir Seitenaufrufe mit Vercel Web Analytics, einem Dienst unseres Hosting-Anbieters Vercel. Dabei wird nichts auf Ihrem Gerät gespeichert und Sie werden nicht identifiziert; erfasst werden nur aggregierte Daten wie die aufgerufene Seite, die verweisende Website, Land, Browser, Betriebssystem und Gerätetyp.'
           },
           {
             heading: 'Ihre Rechte',

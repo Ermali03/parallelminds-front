@@ -621,7 +621,7 @@ const sq: SiteContent = {
           },
           {
             heading: 'Cookies dhe analitika',
-            body: 'Kjo faqe nuk përdor cookies reklamimi ose gjurmim ndër-faqesh. Nëse futim analitikë miqësore ndaj privatësisë për të kuptuar cilat faqe janë të dobishme, do të kufizohet te të dhëna përdorimi të agreguara dhe jo-identifikuese, dhe kjo faqe do të përditësohet para se kjo të ndodhë.'
+            body: 'Kjo faqe nuk përdor cookies reklamimi ose gjurmim ndër-faqesh. Për të kuptuar cilat faqe janë të dobishme, numërojmë vizitat me Vercel Web Analytics, një shërbim i ofruesit tonë të hostingut Vercel. Nuk ruhet asgjë në pajisjen tuaj dhe nuk identifikoheni; regjistrohen vetëm të dhëna të agreguara si faqja e vizituar, faqja nga e cila erdhët, shteti, shfletuesi, sistemi operativ dhe lloji i pajisjes.'
           },
           {
             heading: 'Të drejtat tuaja',

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
+import { Analytics } from '@vercel/analytics/next'
 import { Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
@@ -122,6 +123,7 @@ export default async function LocaleLayout({
           </MotionRoot>
         </NextIntlClientProvider>
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
+        <Analytics />
       </body>
     </html>
   )
