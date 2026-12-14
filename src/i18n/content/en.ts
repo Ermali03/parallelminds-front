@@ -261,7 +261,7 @@ const en: SiteContent = {
           },
           {
             heading: 'Cookies and analytics',
-            body: 'This website does not use advertising cookies or cross-site tracking. If we introduce privacy-friendly analytics to understand which pages are useful, it will be limited to aggregated, non-identifying usage data, and this page will be updated before that happens.'
+            body: 'This website does not use advertising cookies or cross-site tracking. To understand which pages are useful, we count page views with Vercel Web Analytics, a service of our hosting provider Vercel. It stores nothing on your device and does not identify you; it records only aggregated data such as the page visited, the referring website, country, browser, operating system and device type.'
           },
           {
             heading: 'Your rights',
