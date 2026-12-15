@@ -79,6 +79,25 @@
   --sidebar-primary: #03b3b1;
   --sidebar-primary-foreground: #0b0b0b;
   --sidebar-ring: #03b3b1;
+
+  /* Charts: validated categorical slots in fixed order, status colors, and recessive chrome. */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --series-other: #a3a3a3;
+  --chart-invoiced: var(--series-1);
+  --chart-collected: #03b3b1;
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-serious: #f18a59;
+  --status-critical: #dc3c3d;
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
 }
 
 @layer base {

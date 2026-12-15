@@ -110,11 +110,19 @@ export function formatMonth(month: string): string {
   return new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 }
 
+/** The Monday of the week that contains `day`. */
+export function weekStart(day: string): string {
+  return addDays(day, -((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7));
+}
+
+/** "Mon 15", "Tue 16" for compact day headings. */
+export function formatWeekday(day: string): string {
+  return new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", timeZone: "UTC" });
+}
+
 /** Every day shown on a Monday-first month calendar, padded to whole weeks. */
 export function calendarDays(month: string): string[] {
-  const first = `${month}-01`;
-  const weekday = (new Date(`${first}T00:00:00Z`).getUTCDay() + 6) % 7; // Monday = 0
-  const start = addDays(first, -weekday);
+  const start = weekStart(`${month}-01`);
   const last = addDays(`${shiftMonth(month, 1)}-01`, -1);
   const total = Math.ceil((daysBetween(start, last) + 1) / 7) * 7;
   return Array.from({ length: total }, (_, i) => addDays(start, i));
