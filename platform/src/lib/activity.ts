@@ -5,9 +5,9 @@ import { sql, type Db } from "./db";
 type Entry = {
   actorId: string | null;
   clientId: string | null;
-  entity: "client" | "contact" | "note" | "service" | "website" | "social_account" | "post" | "task" | "user";
+  entity: "client" | "contact" | "note" | "service" | "website" | "social_account" | "post" | "task" | "user" | "invoice" | "business";
   entityId: string | null;
-  action: "created" | "updated" | "deleted" | "moved" | "checked";
+  action: "created" | "updated" | "deleted" | "moved" | "checked" | "issued" | "paid" | "cancelled";
   /** Written for people: "Moved “New hero banner” to Review". */
   summary: string;
 };

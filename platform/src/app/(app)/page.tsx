@@ -41,7 +41,7 @@ async function Dashboard() {
     <div className="grid gap-6">
       <p className="-mt-7 text-sm text-muted-foreground">{greeting()}, {user.name.split(" ")[0]}. Here is what needs attention across all clients.</p>
 
-      <section aria-label="Key figures" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <section aria-label="Key figures" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Kpi label="Active clients" value={numbers.activeClients} hint={`${numbers.pipelineClients} in the pipeline`} href="/clients" />
         <Kpi label="Monthly recurring" value={formatEuro(numbers.mrrCents)} hint="Active services" href="/clients" />
         <Kpi label="Open tasks" value={numbers.openTasks} hint={numbers.overdueTasks ? `${numbers.overdueTasks} overdue` : "None overdue"}
@@ -49,13 +49,15 @@ async function Dashboard() {
         <Kpi label="Websites up" value={`${numbers.liveWebsites - numbers.downWebsites}/${numbers.liveWebsites}`}
           hint={numbers.downWebsites ? `${numbers.downWebsites} down` : "All live sites up"} warn={numbers.downWebsites > 0} href="/websites" />
         <Kpi label="Posts this week" value={numbers.postsThisWeek} hint={`${numbers.postsInReview} awaiting client approval`} href="/content" />
+        <Kpi label="Outstanding invoices" value={formatEuro(numbers.outstandingCents)}
+          hint={numbers.overdueInvoices ? `${numbers.overdueInvoices} overdue` : "None overdue"} warn={numbers.overdueInvoices > 0} href="/invoices?status=issued" />
       </section>
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Needs attention</CardTitle>
-            <CardDescription>Sites, certificates, renewals and work that cannot wait.</CardDescription>
+            <CardDescription>Unpaid invoices, sites, certificates, renewals and work that cannot wait.</CardDescription>
           </CardHeader>
           <CardContent>
             {attention.length === 0 ? (

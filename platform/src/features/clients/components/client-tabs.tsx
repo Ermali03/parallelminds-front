@@ -10,6 +10,7 @@ const TABS = [
   { segment: "/social", label: "Social" },
   { segment: "/work", label: "Work" },
   { segment: "/content", label: "Content" },
+  { segment: "/invoices", label: "Invoices" },
 ] as const;
 
 export function ClientTabs({ clientId }: { clientId: string }) {
