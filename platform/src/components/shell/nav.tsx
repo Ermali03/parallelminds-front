@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, CalendarDays, Globe, LayoutDashboard, SquareKanban, Users } from "lucide-react";
+import { Building2, CalendarDays, Globe, LayoutDashboard, Receipt, SquareKanban, Users } from "lucide-react";
 import { cn } from "cn";
 
 const ITEMS = [
@@ -11,6 +11,7 @@ const ITEMS = [
   { href: "/work", label: "Work", icon: SquareKanban },
   { href: "/content", label: "Content", icon: CalendarDays },
   { href: "/websites", label: "Websites", icon: Globe },
+  { href: "/invoices", label: "Invoices", icon: Receipt },
   { href: "/team", label: "Team", icon: Users },
 ] as const;
 

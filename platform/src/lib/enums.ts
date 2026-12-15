@@ -111,6 +111,19 @@ export const TASK_PRIORITY = defineEnum({
   urgent: { label: "Urgent", tone: "danger" },
 });
 
+export const INVOICE_STATUS = defineEnum({
+  draft: { label: "Draft" },
+  issued: { label: "Outstanding", tone: "info" },
+  paid: { label: "Paid", tone: "success" },
+  cancelled: { label: "Cancelled" },
+});
+
+export const INVOICE_LANGUAGE = defineEnum({
+  sq: { label: "Shqip" },
+  de: { label: "Deutsch" },
+  en: { label: "English" },
+});
+
 export type Role = ValueOf<typeof ROLE>;
 export type ClientStatus = ValueOf<typeof CLIENT_STATUS>;
 export type ServiceKind = ValueOf<typeof SERVICE_KIND>;
@@ -122,3 +135,5 @@ export type PostStatus = ValueOf<typeof POST_STATUS>;
 export type TaskKind = ValueOf<typeof TASK_KIND>;
 export type TaskStatus = ValueOf<typeof TASK_STATUS>;
 export type TaskPriority = ValueOf<typeof TASK_PRIORITY>;
+export type InvoiceStatus = ValueOf<typeof INVOICE_STATUS>;
+export type InvoiceLanguage = ValueOf<typeof INVOICE_LANGUAGE>;

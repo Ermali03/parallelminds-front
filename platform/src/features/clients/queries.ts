@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth";
 import { contains, sql } from "@/lib/db";
-import type { BillingCycle, ClientStatus, ServiceKind, ServiceStatus } from "@/lib/enums";
+import type { BillingCycle, ClientStatus, InvoiceLanguage, ServiceKind, ServiceStatus } from "@/lib/enums";
 
 export type ClientListItem = {
   id: string; name: string; industry: string | null; status: ClientStatus; city: string | null; country: string | null;
@@ -45,7 +45,8 @@ export async function clientOptions() {
 
 export type Client = {
   id: string; name: string; legalName: string | null; industry: string | null; status: ClientStatus;
-  email: string | null; phone: string | null; city: string | null; country: string | null; taxId: string | null;
+  email: string | null; phone: string | null; street: string | null; postalCode: string | null; city: string | null;
+  country: string | null; taxId: string | null; invoiceLanguage: InvoiceLanguage;
   managerId: string | null; managerName: string | null; clientSince: string | null; notes: string | null;
   mrrCents: number; createdAt: Date;
 };
@@ -55,7 +56,8 @@ export const getClient = cache(async (id: string): Promise<Client> => {
   await requireUser();
   if (!z.uuid().safeParse(id).success) notFound();
   const [client] = await sql<Client[]>`
-    select c.id, c.name, c.legal_name, c.industry, c.status, c.email::text, c.phone, c.city, c.country, c.tax_id,
+    select c.id, c.name, c.legal_name, c.industry, c.status, c.email::text, c.phone, c.street, c.postal_code, c.city,
+           c.country, c.tax_id, c.invoice_language,
            c.manager_id, m.name as manager_name, c.client_since, c.notes, c.created_at,
            coalesce((select sum(monthly_cents(s.price_cents, s.billing_cycle)) from services s
                      where s.client_id = c.id and s.status = 'active'), 0)::int as mrr_cents

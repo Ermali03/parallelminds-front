@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ConfirmAction } from "@/components/form/confirm-action";
 import { FieldRow, SelectField, SubmitButton, TextareaField, TextField, type SelectOption } from "@/components/form/fields";
 import { Form } from "@/components/form/form";
-import { CLIENT_STATUS } from "@/lib/enums";
+import { CLIENT_STATUS, INVOICE_LANGUAGE } from "@/lib/enums";
 import { deleteClient, saveClient } from "../actions";
 import type { Client } from "../queries";
 
@@ -42,7 +42,7 @@ export function ClientForm({ client, team, canDelete }: { client?: Client; team:
         <Card>
           <CardHeader>
             <CardTitle>Contact and billing</CardTitle>
-            <CardDescription>The company&apos;s general details. People go under Contacts.</CardDescription>
+            <CardDescription>The company&apos;s general details and where invoices go. People go under Contacts.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4">
             <FieldRow>
@@ -50,11 +50,17 @@ export function ClientForm({ client, team, canDelete }: { client?: Client; team:
               <TextField name="phone" label="Phone" type="tel" defaultValue={client?.phone ?? ""} />
             </FieldRow>
             <FieldRow>
+              <TextField name="street" label="Street and number" defaultValue={client?.street ?? ""} />
+              <TextField name="postalCode" label="Postal code" defaultValue={client?.postalCode ?? ""} />
+            </FieldRow>
+            <FieldRow>
               <TextField name="city" label="City" defaultValue={client?.city ?? ""} />
               <TextField name="country" label="Country" defaultValue={client?.country ?? ""} />
             </FieldRow>
             <FieldRow>
-              <TextField name="taxId" label="Tax / business number" defaultValue={client?.taxId ?? ""} />
+              <TextField name="taxId" label="Tax / business number" defaultValue={client?.taxId ?? ""} hint="Printed on invoices" />
+              <SelectField name="invoiceLanguage" label="Invoice language" options={INVOICE_LANGUAGE.entries}
+                defaultValue={client?.invoiceLanguage ?? "sq"} hint="New invoices for this client start in it" />
             </FieldRow>
             <TextareaField name="notes" label="Background" rows={4} defaultValue={client?.notes ?? ""}
               hint="Anything the team should know: goals, tone of voice, how they like to work." />

@@ -3,8 +3,8 @@
 import { z } from "zod";
 import { command, failure, formAction, success } from "@/lib/action";
 import { logActivity } from "@/lib/activity";
-import { sql } from "@/lib/db";
-import { BILLING_CYCLE, CLIENT_STATUS, SERVICE_KIND, SERVICE_STATUS } from "@/lib/enums";
+import { isMissingReference, sql } from "@/lib/db";
+import { BILLING_CYCLE, CLIENT_STATUS, INVOICE_LANGUAGE, SERVICE_KIND, SERVICE_STATUS } from "@/lib/enums";
 import {
   checkbox, enumOf, euroCents, id, optionalDay, optionalEmail, optionalId, optionalPhone, optionalText, text,
 } from "@/lib/validation";
@@ -19,9 +19,12 @@ const ClientInput = z.object({
   status: enumOf(CLIENT_STATUS.values),
   email: optionalEmail,
   phone: optionalPhone,
+  street: optionalText(200),
+  postalCode: optionalText(20),
   city: optionalText(80),
   country: optionalText(80),
   taxId: optionalText(40),
+  invoiceLanguage: enumOf(INVOICE_LANGUAGE.values),
   managerId: optionalId,
   clientSince: optionalDay,
   notes: optionalText(4000),
@@ -40,7 +43,14 @@ export const saveClient = formAction(ClientInput, async ({ id: clientId, ...clie
 });
 
 export const deleteClient = command(id, async (clientId, user) => {
-  const [row] = await sql<{ name: string }[]>`delete from clients where id = ${clientId} returning name`;
+  let row: { name: string } | undefined;
+  try {
+    [row] = await sql<{ name: string }[]>`delete from clients where id = ${clientId} returning name`;
+  } catch (error) {
+    // Invoices must be kept, and they keep their client (ON DELETE RESTRICT).
+    if (isMissingReference(error)) return failure("This client has invoices, which must be kept. Set the status to Former instead.");
+    throw error;
+  }
   if (!row) return failure("This client no longer exists.");
   await logActivity({ actorId: user.id, clientId: null, entity: "client", entityId: clientId, action: "deleted", summary: `Deleted ${row.name} and everything filed under it` });
   return success(`${row.name} deleted`);

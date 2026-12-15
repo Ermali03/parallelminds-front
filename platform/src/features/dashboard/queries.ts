@@ -1,11 +1,13 @@
 import "server-only";
 import { requireUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
+import { formatEuro } from "@/lib/money";
 import { addDays, dayOf, formatDay, relativeDay, today } from "@/lib/time";
 
 export type Summary = {
   activeClients: number; pipelineClients: number; mrrCents: number; openTasks: number; overdueTasks: number;
   liveWebsites: number; downWebsites: number; postsThisWeek: number; postsInReview: number;
+  outstandingCents: number; overdueInvoices: number;
 };
 
 export async function summary(): Promise<Summary> {
@@ -24,7 +26,10 @@ export async function summary(): Promise<Summary> {
       (select count(*) from websites where status = 'live')::int as live_websites,
       (select count(*) from websites w join latest l on l.website_id = w.id where w.status = 'live' and not l.ok)::int as down_websites,
       (select count(*) from posts where status <> 'published' and publish_at >= now() and publish_at < now() + interval '7 days')::int as posts_this_week,
-      (select count(*) from posts where status = 'in_review')::int as posts_in_review`;
+      (select count(*) from posts where status = 'in_review')::int as posts_in_review,
+      (select coalesce(sum(t.gross_cents), 0) from invoices i join invoice_totals t on t.invoice_id = i.id
+         where i.status = 'issued')::int as outstanding_cents,
+      (select count(*) from invoices where status = 'issued' and due_date < ${today()})::int as overdue_invoices`;
   return row;
 }
 
@@ -34,7 +39,7 @@ export type Attention = { key: string; tone: "danger" | "warning"; title: string
 export async function needsAttention(): Promise<Attention[]> {
   await requireUser();
   const now = today();
-  const [overdue, down, certificates, renewals, review] = await Promise.all([
+  const [overdue, down, certificates, renewals, review, unpaid] = await Promise.all([
     sql<{ id: string; title: string; clientId: string; clientName: string; dueOn: string }[]>`
       select t.id, t.title, t.client_id, c.name as client_name, t.due_on from tasks t join clients c on c.id = t.client_id
       where t.status <> 'done' and t.due_on < ${now} order by t.due_on limit 6`,
@@ -56,6 +61,10 @@ export async function needsAttention(): Promise<Attention[]> {
     sql<{ id: string; title: string; clientId: string; clientName: string }[]>`
       select p.id, p.title, p.client_id, c.name as client_name from posts p join clients c on c.id = p.client_id
       where p.status = 'in_review' order by p.publish_at nulls last limit 6`,
+    sql<{ id: string; number: string; clientName: string; dueDate: string; grossCents: number }[]>`
+      select i.id, i.number, c.name as client_name, i.due_date, t.gross_cents
+      from invoices i join clients c on c.id = i.client_id join invoice_totals t on t.invoice_id = i.id
+      where i.status = 'issued' and i.due_date < ${now} order by i.due_date limit 6`,
   ]);
 
   return [
@@ -63,6 +72,10 @@ export async function needsAttention(): Promise<Attention[]> {
     ...certificates.map((w) => ({
       key: `ssl-${w.id}`, tone: "danger" as const, title: `Certificate of ${w.domain} expires`,
       detail: `${formatDay(dayOf(w.sslExpiresAt))}: check that it renews automatically`, href: `/clients/${w.clientId}/websites`,
+    })),
+    ...unpaid.map((i) => ({
+      key: `invoice-${i.id}`, tone: "danger" as const, title: `Invoice ${i.number} is overdue`,
+      detail: `${i.clientName} · ${formatEuro(i.grossCents)} · was due ${relativeDay(i.dueDate, now)}`, href: `/invoices/${i.id}`,
     })),
     ...overdue.map((t) => ({ key: `task-${t.id}`, tone: "warning" as const, title: t.title, detail: `${t.clientName} · was due ${relativeDay(t.dueOn, now)}`, href: `/clients/${t.clientId}/work` })),
     ...renewals.map((r) => ({

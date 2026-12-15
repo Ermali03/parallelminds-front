@@ -32,7 +32,9 @@ export const optionalUrl = nullable(
     .pipe(z.url({ protocol: /^https?$/, message: "Enter a valid web address" })),
 );
 
-export const optionalDay = nullable(z.iso.date("Enter a valid date"));
+export const day = z.iso.date("Enter a valid date");
+
+export const optionalDay = nullable(day);
 
 export const optionalLocalDateTime = nullable(
   z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Enter a valid date and time"),
@@ -46,6 +48,16 @@ export const euroCents = z.string("Required").transform((value, ctx) => {
     return z.NEVER;
   }
   return cents;
+});
+
+/** "18", "18.5" or "18,5" → a percentage between 0 and 100 with at most two decimals. */
+export const percent = z.string("Required").transform((value, ctx) => {
+  const rate = Number(value.trim().replace(",", "."));
+  if (value.trim() === "" || !Number.isFinite(rate) || rate < 0 || rate > 100) {
+    ctx.addIssue({ code: "custom", message: "Enter a percentage from 0 to 100" });
+    return z.NEVER;
+  }
+  return Math.round(rate * 100) / 100;
 });
 
 /** A checkbox is "on" when ticked and missing otherwise. */
